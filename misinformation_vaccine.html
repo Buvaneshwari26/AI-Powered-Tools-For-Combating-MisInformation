@@ -1,0 +1,2590 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NeuroShield - Advanced AI Defense</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+        
+        body { 
+            font-family: 'Poppins', sans-serif; 
+            background: linear-gradient(135deg, #0f0f23 0%, #1a1a2e 50%, #16213e 100%);
+        }
+        
+        .cyber-grid {
+            background-image: 
+                linear-gradient(rgba(0, 255, 255, 0.1) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 255, 255, 0.1) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: gridMove 20s linear infinite;
+        }
+        
+        @keyframes gridMove {
+            0% { background-position: 0 0; }
+            100% { background-position: 50px 50px; }
+        }
+        
+        .neon-glow {
+            box-shadow: 0 0 20px rgba(0, 255, 255, 0.3), 0 0 40px rgba(0, 255, 255, 0.1);
+            border: 1px solid rgba(0, 255, 255, 0.3);
+        }
+        
+        .neon-text {
+            text-shadow: 0 0 10px rgba(0, 255, 255, 0.8), 0 0 20px rgba(0, 255, 255, 0.4);
+        }
+        
+        .glass-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .hover-lift {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .hover-lift:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 25px 50px rgba(0, 255, 255, 0.2);
+        }
+        
+        .cyber-button {
+            background: linear-gradient(45deg, #00ffff, #0080ff);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .cyber-button::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            transition: left 0.5s;
+        }
+        
+        .cyber-button:hover::before {
+            left: 100%;
+        }
+        
+        .typing-animation::after {
+            content: '|';
+            animation: blink 1s infinite;
+        }
+        
+        @keyframes blink {
+            0%, 50% { opacity: 1; }
+            51%, 100% { opacity: 0; }
+        }
+        
+        .social-hover {
+            transition: all 0.3s ease;
+            position: relative;
+        }
+        
+        .social-hover:hover {
+            transform: scale(1.1);
+            filter: brightness(1.2);
+        }
+        
+        .form-glow {
+            transition: all 0.3s ease;
+        }
+        
+        .form-glow:focus {
+            box-shadow: 0 0 0 3px rgba(0, 255, 255, 0.3);
+            border-color: #00ffff;
+        }
+        
+        .tab-cyber {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .tab-cyber.active {
+            background: linear-gradient(45deg, #00ffff, #0080ff);
+        }
+        
+        .tab-cyber.active::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(45deg, rgba(0,255,255,0.2), rgba(0,128,255,0.2));
+            animation: pulse 2s infinite;
+        }
+        
+        .strength-bar {
+            height: 4px;
+            border-radius: 2px;
+            transition: all 0.5s ease;
+        }
+        
+        .floating-orb {
+            position: absolute;
+            border-radius: 50%;
+            background: radial-gradient(circle, rgba(0,255,255,0.3), transparent);
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            33% { transform: translateY(-20px) rotate(120deg); }
+            66% { transform: translateY(10px) rotate(240deg); }
+        }
+        
+        .scan-line {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .scan-line::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, #00ffff, transparent);
+            animation: scan 2s linear infinite;
+        }
+        
+        @keyframes scan {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+    </style>
+</head>
+<body class="min-h-screen cyber-grid relative overflow-hidden">
+    <!-- Floating Orbs -->
+    <div class="floating-orb w-32 h-32 top-10 left-10" style="animation-delay: 0s;"></div>
+    <div class="floating-orb w-24 h-24 top-1/3 right-20" style="animation-delay: 2s;"></div>
+    <div class="floating-orb w-40 h-40 bottom-20 left-1/4" style="animation-delay: 4s;"></div>
+    <div class="floating-orb w-20 h-20 bottom-1/3 right-10" style="animation-delay: 1s;"></div>
+
+    <div class="min-h-screen flex items-center justify-center p-6 relative z-10">
+        <div class="w-full max-w-md">
+            <!-- Logo Section -->
+            <div class="text-center mb-8">
+                <div class="relative inline-block mb-6">
+                    <div class="w-20 h-20 mx-auto bg-gradient-to-br from-cyan-400 to-blue-500 rounded-full flex items-center justify-center neon-glow">
+                        <i class="fas fa-brain text-3xl text-white"></i>
+                    </div>
+                </div>
+                <h1 class="text-4xl font-bold text-white neon-text mb-2">NeuroShield</h1>
+                <p class="text-cyan-300 text-lg">AI-Powered Defense System</p>
+                <div class="mt-4 text-sm text-gray-400 typing-animation">
+                    Initializing neural networks
+                </div>
+            </div>
+
+            <!-- Auth Container -->
+            <div class="glass-card rounded-2xl p-8 neon-glow hover-lift">
+                <!-- Tab Navigation -->
+                <div class="flex mb-8 bg-black bg-opacity-30 rounded-xl p-1">
+                    <button id="login-tab" class="tab-cyber active flex-1 py-3 px-4 text-center font-semibold rounded-lg text-white transition-all">
+                        <i class="fas fa-sign-in-alt mr-2"></i>Access
+                    </button>
+                    <button id="signup-tab" class="tab-cyber flex-1 py-3 px-4 text-center font-semibold rounded-lg text-gray-400 transition-all">
+                        <i class="fas fa-user-plus mr-2"></i>Register
+                    </button>
+                </div>
+
+                <!-- Login Form -->
+                <form id="login-form" class="space-y-6">
+                    <div>
+                        <label class="block text-cyan-300 text-sm font-medium mb-2">
+                            <i class="fas fa-envelope mr-2"></i>Neural ID
+                        </label>
+                        <input type="email" id="login-email" required
+                               class="form-glow w-full px-4 py-3 bg-black bg-opacity-50 border border-gray-600 rounded-lg text-white placeholder-gray-400 focus:outline-none"
+                               placeholder="Enter your neural ID">
+                    </div>
+
+                    <div>
+                        <label class="block text-cyan-300 text-sm font-medium mb-2">
+                            <i class="fas fa-key mr-2"></i>Access Code
+                        </label>
+                        <div class="relative">
+                            <input type="password" id="login-password" required
+                                   class="form-glow w-full px-4 py-3 pr-12 bg-black bg-opacity-50 border border-gray-600 rounded-lg text-white placeholder-gray-400 focus:outline-none"
+                                   placeholder="Enter access code">
+                            <button type="button" id="toggle-login-pass" class="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400 hover:text-cyan-300">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center justify-between text-sm">
+                        <label class="flex items-center text-gray-300">
+                            <input type="checkbox" class="mr-2 rounded bg-black border-gray-600">
+                            Remember session
+                        </label>
+                        <a href="#" class="text-cyan-400 hover:text-cyan-300">Forgot code?</a>
+                    </div>
+
+                    <button type="submit" class="cyber-button w-full py-3 px-6 rounded-lg font-semibold text-black hover-lift">
+                        <span id="login-text">INITIALIZE ACCESS</span>
+                        <i id="login-spinner" class="fas fa-spinner fa-spin ml-2 hidden"></i>
+                    </button>
+
+                    <!-- Social Login -->
+                    <div class="relative my-6">
+                        <div class="absolute inset-0 flex items-center">
+                            <div class="w-full border-t border-gray-600"></div>
+                        </div>
+                        <div class="relative flex justify-center text-sm">
+                            <span class="px-4 bg-gray-900 text-gray-400">Alternative Access</span>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-4">
+                        <button type="button" id="google-login" class="social-hover flex items-center justify-center py-3 px-4 bg-red-600 bg-opacity-20 border border-red-500 rounded-lg text-red-300 hover:bg-opacity-30">
+                            <i class="fab fa-google mr-2"></i>Google
+                        </button>
+                        <button type="button" id="github-login" class="social-hover flex items-center justify-center py-3 px-4 bg-gray-600 bg-opacity-20 border border-gray-500 rounded-lg text-gray-300 hover:bg-opacity-30">
+                            <i class="fab fa-github mr-2"></i>GitHub
+                        </button>
+                    </div>
+                </form>
+
+                <!-- Signup Form -->
+                <form id="signup-form" class="space-y-6 hidden">
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-cyan-300 text-sm font-medium mb-2">First Name</label>
+                            <input type="text" id="first-name" required
+                                   class="form-glow w-full px-4 py-3 bg-black bg-opacity-50 border border-gray-600 rounded-lg text-white placeholder-gray-400 focus:outline-none"
+                                   placeholder="John">
+                        </div>
+                        <div>
+                            <label class="block text-cyan-300 text-sm font-medium mb-2">Last Name</label>
+                            <input type="text" id="last-name" required
+                                   class="form-glow w-full px-4 py-3 bg-black bg-opacity-50 border border-gray-600 rounded-lg text-white placeholder-gray-400 focus:outline-none"
+                                   placeholder="Doe">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-cyan-300 text-sm font-medium mb-2">
+                            <i class="fas fa-envelope mr-2"></i>Neural ID
+                        </label>
+                        <input type="email" id="signup-email" required
+                               class="form-glow w-full px-4 py-3 bg-black bg-opacity-50 border border-gray-600 rounded-lg text-white placeholder-gray-400 focus:outline-none"
+                               placeholder="your@email.com">
+                    </div>
+
+                    <div>
+                        <label class="block text-cyan-300 text-sm font-medium mb-2">
+                            <i class="fas fa-key mr-2"></i>Access Code
+                        </label>
+                        <div class="relative">
+                            <input type="password" id="signup-password" required
+                                   class="form-glow w-full px-4 py-3 pr-12 bg-black bg-opacity-50 border border-gray-600 rounded-lg text-white placeholder-gray-400 focus:outline-none"
+                                   placeholder="Create secure code">
+                            <button type="button" id="toggle-signup-pass" class="absolute right-3 top-1/2 transform -translate-y-1/2 text-gray-400 hover:text-cyan-300">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                        <!-- Strength Meter -->
+                        <div class="mt-3 space-y-2">
+                            <div class="flex space-x-1">
+                                <div id="str-1" class="flex-1 strength-bar bg-gray-700"></div>
+                                <div id="str-2" class="flex-1 strength-bar bg-gray-700"></div>
+                                <div id="str-3" class="flex-1 strength-bar bg-gray-700"></div>
+                                <div id="str-4" class="flex-1 strength-bar bg-gray-700"></div>
+                            </div>
+                            <p id="strength-text" class="text-xs text-gray-400">Security Level: Initializing</p>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-cyan-300 text-sm font-medium mb-2">Confirm Code</label>
+                        <input type="password" id="confirm-password" required
+                               class="form-glow w-full px-4 py-3 bg-black bg-opacity-50 border border-gray-600 rounded-lg text-white placeholder-gray-400 focus:outline-none"
+                               placeholder="Confirm access code">
+                        <p id="match-status" class="text-xs mt-1 hidden"></p>
+                    </div>
+
+                    <div>
+                        <label class="block text-cyan-300 text-sm font-medium mb-2">
+                            <i class="fas fa-user-tag mr-2"></i>Role
+                        </label>
+                        <select id="user-role" required
+                                class="form-glow w-full px-4 py-3 bg-black bg-opacity-50 border border-gray-600 rounded-lg text-white focus:outline-none">
+                            <option value="">Select Role</option>
+                            <option value="analyst">🔍 Threat Analyst</option>
+                            <option value="researcher">🧬 AI Researcher</option>
+                            <option value="educator">🎓 Educator</option>
+                            <option value="journalist">📰 Journalist</option>
+                            <option value="citizen">👤 Digital Citizen</option>
+                        </select>
+                    </div>
+
+                    <div class="flex items-start">
+                        <input type="checkbox" id="terms" required class="mt-1 mr-3 rounded bg-black border-gray-600">
+                        <label for="terms" class="text-sm text-gray-300">
+                            I agree to the <a href="#" class="text-cyan-400 hover:text-cyan-300">Neural Protocol</a> 
+                            and <a href="#" class="text-cyan-400 hover:text-cyan-300">Data Privacy Terms</a>
+                        </label>
+                    </div>
+
+                    <button type="submit" class="cyber-button w-full py-3 px-6 rounded-lg font-semibold text-black hover-lift">
+                        <span id="signup-text">REGISTER NEURAL ID</span>
+                        <i id="signup-spinner" class="fas fa-spinner fa-spin ml-2 hidden"></i>
+                    </button>
+
+                    <!-- Social Signup -->
+                    <div class="relative my-6">
+                        <div class="absolute inset-0 flex items-center">
+                            <div class="w-full border-t border-gray-600"></div>
+                        </div>
+                        <div class="relative flex justify-center text-sm">
+                            <span class="px-4 bg-gray-900 text-gray-400">Quick Registration</span>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-4">
+                        <button type="button" id="google-signup" class="social-hover flex items-center justify-center py-3 px-4 bg-red-600 bg-opacity-20 border border-red-500 rounded-lg text-red-300 hover:bg-opacity-30">
+                            <i class="fab fa-google mr-2"></i>Google
+                        </button>
+                        <button type="button" id="github-signup" class="social-hover flex items-center justify-center py-3 px-4 bg-gray-600 bg-opacity-20 border border-gray-500 rounded-lg text-gray-300 hover:bg-opacity-30">
+                            <i class="fab fa-github mr-2"></i>GitHub
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+            <!-- Footer -->
+            <div class="text-center mt-8 space-y-4">
+                <div class="scan-line">
+                    <p class="text-cyan-300 font-medium">Neural Defense Network Active</p>
+                </div>
+                <div class="flex justify-center space-x-6 text-sm text-gray-400">
+                    <a href="#" class="hover:text-cyan-300 transition-colors">
+                        <i class="fas fa-shield-virus mr-1"></i>Security
+                    </a>
+                    <a href="#" class="hover:text-cyan-300 transition-colors">
+                        <i class="fas fa-brain mr-1"></i>AI Ethics
+                    </a>
+                    <a href="#" class="hover:text-cyan-300 transition-colors">
+                        <i class="fas fa-question-circle mr-1"></i>Support
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Success Modal -->
+    <div id="success-modal" class="fixed inset-0 bg-black bg-opacity-80 backdrop-blur-sm hidden z-50 flex items-center justify-center">
+        <div class="glass-card neon-glow rounded-2xl p-8 max-w-md mx-4 text-center">
+            <div class="w-16 h-16 mx-auto mb-6 bg-gradient-to-br from-green-400 to-cyan-500 rounded-full flex items-center justify-center">
+                <i class="fas fa-check text-2xl text-white"></i>
+            </div>
+            <h3 id="modal-title" class="text-2xl font-bold text-white mb-4">Access Granted</h3>
+            <p id="modal-message" class="text-gray-300 mb-6">Neural connection established successfully</p>
+            <button id="modal-continue" class="cyber-button px-8 py-3 rounded-lg font-semibold text-black hover-lift">
+                ENTER SYSTEM
+            </button>
+        </div>
+    </div>
+
+    <script>
+        class CyberAuthSystem {
+            constructor() {
+                this.users = JSON.parse(localStorage.getItem('neuroshield_users') || '[]');
+                this.currentUser = null;
+                this.init();
+            }
+
+            init() {
+                this.setupEventListeners();
+                this.setupTabSwitching();
+                this.setupPasswordValidation();
+                this.setupSocialAuth();
+                this.addDemoUser();
+                this.checkReturningUser();
+            }
+
+            addDemoUser() {
+                if (!this.users.find(u => u.email === 'demo@neuroshield.com')) {
+                    this.users.push({
+                        id: Date.now(),
+                        firstName: 'Demo',
+                        lastName: 'User',
+                        email: 'demo@neuroshield.com',
+                        password: 'demo123',
+                        role: 'analyst',
+                        provider: 'email',
+                        createdAt: new Date().toISOString()
+                    });
+                    localStorage.setItem('neuroshield_users', JSON.stringify(this.users));
+                }
+            }
+
+            setupEventListeners() {
+                document.getElementById('login-form').addEventListener('submit', (e) => this.handleLogin(e));
+                document.getElementById('signup-form').addEventListener('submit', (e) => this.handleSignup(e));
+                document.getElementById('toggle-login-pass').addEventListener('click', () => this.togglePassword('login-password'));
+                document.getElementById('toggle-signup-pass').addEventListener('click', () => this.togglePassword('signup-password'));
+                document.getElementById('modal-continue').addEventListener('click', () => this.proceedToDashboard());
+                
+                // Auto-detect user type on email input
+                document.getElementById('login-email').addEventListener('input', (e) => this.checkUserExists(e.target.value));
+                document.getElementById('signup-email').addEventListener('input', (e) => this.checkUserExists(e.target.value));
+            }
+
+            checkReturningUser() {
+                // Check if user was previously logged in
+                const lastUser = localStorage.getItem('neuroshield_last_email');
+                if (lastUser) {
+                    document.getElementById('login-email').value = lastUser;
+                    this.showUserWelcomeMessage(lastUser);
+                }
+            }
+
+            showUserWelcomeMessage(email) {
+                const user = this.users.find(u => u.email === email);
+                if (user) {
+                    const welcomeDiv = document.createElement('div');
+                    welcomeDiv.className = 'mb-4 p-3 bg-cyan-600 bg-opacity-20 border border-cyan-500 border-opacity-30 rounded-lg';
+                    welcomeDiv.innerHTML = `
+                        <div class="flex items-center text-cyan-300">
+                            <i class="fas fa-user-check mr-2"></i>
+                            <span class="text-sm">Welcome back, ${user.firstName}! Please enter your access code to continue.</span>
+                        </div>
+                    `;
+                    
+                    const loginForm = document.getElementById('login-form');
+                    loginForm.insertBefore(welcomeDiv, loginForm.firstChild);
+                    
+                    // Focus on password field
+                    document.getElementById('login-password').focus();
+                }
+            }
+
+            checkUserExists(email) {
+                if (!email || !email.includes('@')) return;
+                
+                const user = this.users.find(u => u.email === email);
+                const isLoginTab = !document.getElementById('login-form').classList.contains('hidden');
+                const isSignupTab = !document.getElementById('signup-form').classList.contains('hidden');
+                
+                // Clear any existing notifications
+                this.clearUserStatusMessages();
+                
+                if (user && isSignupTab) {
+                    // User exists but trying to register
+                    this.showUserStatusMessage('This Neural ID is already registered. Switching to Access tab...', 'info');
+                    setTimeout(() => {
+                        this.switchToAccessTab();
+                        document.getElementById('login-email').value = email;
+                        document.getElementById('login-password').focus();
+                        this.showUserStatusMessage(`Welcome back, ${user.firstName}! Please enter your access code.`, 'success');
+                    }, 1500);
+                } else if (!user && isLoginTab) {
+                    // User doesn't exist but trying to login
+                    this.showUserStatusMessage('Neural ID not found. Would you like to register?', 'warning');
+                    setTimeout(() => {
+                        const shouldRegister = confirm('This Neural ID is not registered. Would you like to create a new account?');
+                        if (shouldRegister) {
+                            this.switchToRegisterTab();
+                            document.getElementById('signup-email').value = email;
+                            document.getElementById('first-name').focus();
+                            this.showUserStatusMessage('Please complete your registration below.', 'info');
+                        }
+                    }, 2000);
+                } else if (user && isLoginTab) {
+                    // Existing user on login tab - show welcome
+                    this.showUserStatusMessage(`Welcome back, ${user.firstName}! Please enter your access code.`, 'success');
+                } else if (!user && isSignupTab) {
+                    // New user on signup tab - encourage registration
+                    this.showUserStatusMessage('New Neural ID detected. Please complete registration.', 'info');
+                }
+            }
+
+            showUserStatusMessage(message, type) {
+                this.clearUserStatusMessages();
+                
+                const statusDiv = document.createElement('div');
+                const colors = {
+                    info: 'bg-blue-600 bg-opacity-20 border-blue-500 text-blue-300',
+                    success: 'bg-green-600 bg-opacity-20 border-green-500 text-green-300',
+                    warning: 'bg-yellow-600 bg-opacity-20 border-yellow-500 text-yellow-300',
+                    error: 'bg-red-600 bg-opacity-20 border-red-500 text-red-300'
+                };
+                
+                statusDiv.className = `user-status-message mb-4 p-3 ${colors[type]} border border-opacity-30 rounded-lg transform translate-y-2 opacity-0 transition-all duration-300`;
+                statusDiv.innerHTML = `
+                    <div class="flex items-center">
+                        <i class="fas ${type === 'success' ? 'fa-check-circle' : type === 'warning' ? 'fa-exclamation-triangle' : type === 'error' ? 'fa-times-circle' : 'fa-info-circle'} mr-2"></i>
+                        <span class="text-sm">${message}</span>
+                    </div>
+                `;
+                
+                const activeForm = document.getElementById('login-form').classList.contains('hidden') ? 
+                                  document.getElementById('signup-form') : document.getElementById('login-form');
+                activeForm.insertBefore(statusDiv, activeForm.firstChild);
+                
+                // Animate in
+                setTimeout(() => {
+                    statusDiv.classList.remove('translate-y-2', 'opacity-0');
+                }, 100);
+            }
+
+            clearUserStatusMessages() {
+                document.querySelectorAll('.user-status-message').forEach(msg => {
+                    msg.classList.add('opacity-0', 'transform', 'scale-95');
+                    setTimeout(() => msg.remove(), 300);
+                });
+            }
+
+            setupSocialAuth() {
+                ['google-login', 'google-signup', 'github-login', 'github-signup'].forEach(id => {
+                    document.getElementById(id).addEventListener('click', (e) => {
+                        const [provider, action] = id.split('-');
+                        this.handleSocialAuth(provider, action);
+                    });
+                });
+            }
+
+            async handleSocialAuth(provider, action) {
+                const button = document.getElementById(`${provider}-${action}`);
+                const originalText = button.innerHTML;
+                
+                button.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i>Connecting...';
+                button.disabled = true;
+
+                try {
+                    await this.delay(2000);
+                    
+                    const socialUser = {
+                        id: Date.now(),
+                        firstName: provider === 'google' ? 'Google' : 'GitHub',
+                        lastName: 'User',
+                        email: `user@${provider}.com`,
+                        provider: provider,
+                        avatar: provider === 'google' ? 
+                            'https://via.placeholder.com/100/4285F4/white?text=G' : 
+                            'https://via.placeholder.com/100/333/white?text=GH',
+                        createdAt: new Date().toISOString()
+                    };
+
+                    if (action === 'signup') {
+                        this.users.push(socialUser);
+                        localStorage.setItem('neuroshield_users', JSON.stringify(this.users));
+                    }
+
+                    this.currentUser = socialUser;
+                    this.showSuccessModal(
+                        'Neural Link Established',
+                        `Welcome ${socialUser.firstName}! ${provider.toUpperCase()} authentication successful.`
+                    );
+
+                } catch (error) {
+                    this.showNotification(`${provider.toUpperCase()} authentication failed`, 'error');
+                } finally {
+                    button.innerHTML = originalText;
+                    button.disabled = false;
+                }
+            }
+
+            setupTabSwitching() {
+                const loginTab = document.getElementById('login-tab');
+                const signupTab = document.getElementById('signup-tab');
+                const loginForm = document.getElementById('login-form');
+                const signupForm = document.getElementById('signup-form');
+
+                loginTab.addEventListener('click', () => {
+                    this.switchToAccessTab();
+                });
+
+                signupTab.addEventListener('click', () => {
+                    this.switchToRegisterTab();
+                });
+            }
+
+            switchToAccessTab() {
+                const loginTab = document.getElementById('login-tab');
+                const signupTab = document.getElementById('signup-tab');
+                const loginForm = document.getElementById('login-form');
+                const signupForm = document.getElementById('signup-form');
+
+                loginTab.classList.add('active');
+                signupTab.classList.remove('active');
+                loginForm.classList.remove('hidden');
+                signupForm.classList.add('hidden');
+            }
+
+            switchToRegisterTab() {
+                const loginTab = document.getElementById('login-tab');
+                const signupTab = document.getElementById('signup-tab');
+                const loginForm = document.getElementById('login-form');
+                const signupForm = document.getElementById('signup-form');
+
+                signupTab.classList.add('active');
+                loginTab.classList.remove('active');
+                signupForm.classList.remove('hidden');
+                loginForm.classList.add('hidden');
+            }
+
+            setupPasswordValidation() {
+                const signupPassword = document.getElementById('signup-password');
+                const confirmPassword = document.getElementById('confirm-password');
+
+                signupPassword.addEventListener('input', (e) => {
+                    this.updatePasswordStrength(e.target.value);
+                });
+
+                confirmPassword.addEventListener('input', (e) => {
+                    this.validatePasswordMatch(signupPassword.value, e.target.value);
+                });
+            }
+
+            updatePasswordStrength(password) {
+                const strength = this.calculateStrength(password);
+                const bars = [1, 2, 3, 4].map(i => document.getElementById(`str-${i}`));
+                const text = document.getElementById('strength-text');
+
+                const colors = ['bg-red-500', 'bg-orange-500', 'bg-yellow-500', 'bg-cyan-500'];
+                const levels = ['Weak', 'Fair', 'Good', 'Strong'];
+
+                bars.forEach((bar, index) => {
+                    bar.className = `flex-1 strength-bar ${index < strength ? colors[Math.min(strength - 1, 3)] : 'bg-gray-700'}`;
+                });
+
+                text.textContent = `Security Level: ${strength > 0 ? levels[Math.min(strength - 1, 3)] : 'Initializing'}`;
+                text.className = `text-xs ${strength > 2 ? 'text-cyan-400' : strength > 1 ? 'text-yellow-400' : 'text-red-400'}`;
+            }
+
+            calculateStrength(password) {
+                let score = 0;
+                if (password.length >= 8) score++;
+                if (/[a-z]/.test(password)) score++;
+                if (/[A-Z]/.test(password)) score++;
+                if (/[0-9]/.test(password)) score++;
+                if (/[^A-Za-z0-9]/.test(password)) score++;
+                return Math.min(score, 4);
+            }
+
+            validatePasswordMatch(password, confirm) {
+                const status = document.getElementById('match-status');
+                
+                if (confirm.length === 0) {
+                    status.classList.add('hidden');
+                    return;
+                }
+
+                status.classList.remove('hidden');
+                if (password === confirm) {
+                    status.textContent = '✓ Codes match';
+                    status.className = 'text-xs mt-1 text-cyan-400';
+                } else {
+                    status.textContent = '✗ Codes do not match';
+                    status.className = 'text-xs mt-1 text-red-400';
+                }
+            }
+
+            togglePassword(inputId) {
+                const input = document.getElementById(inputId);
+                const icon = input.nextElementSibling.querySelector('i');
+                
+                if (input.type === 'password') {
+                    input.type = 'text';
+                    icon.classList.replace('fa-eye', 'fa-eye-slash');
+                } else {
+                    input.type = 'password';
+                    icon.classList.replace('fa-eye-slash', 'fa-eye');
+                }
+            }
+
+            async handleLogin(e) {
+                e.preventDefault();
+                
+                const email = document.getElementById('login-email').value;
+                const password = document.getElementById('login-password').value;
+
+                this.setLoadingState('login', true);
+                await this.delay(1500);
+
+                // Reload users from localStorage to get latest registered users
+                this.users = JSON.parse(localStorage.getItem('neuroshield_users') || '[]');
+                const user = this.users.find(u => u.email === email);
+                
+                if (!user) {
+                    this.showNotification('Neural ID not registered in system. Please register first.', 'error');
+                } else if (user.password !== password) {
+                    this.showNotification('Invalid access code. Please check your credentials.', 'error');
+                } else {
+                    this.currentUser = user;
+                    // Remember this user for next time
+                    localStorage.setItem('neuroshield_last_email', user.email);
+                    this.showSuccessModal('Access Granted', `Welcome back, ${user.firstName}! Neural connection established.`);
+                }
+
+                this.setLoadingState('login', false);
+            }
+
+            async handleSignup(e) {
+                e.preventDefault();
+                
+                const formData = new FormData(e.target);
+                const userData = {
+                    firstName: formData.get('firstName') || document.getElementById('first-name').value,
+                    lastName: formData.get('lastName') || document.getElementById('last-name').value,
+                    email: document.getElementById('signup-email').value,
+                    password: document.getElementById('signup-password').value,
+                    confirmPassword: document.getElementById('confirm-password').value,
+                    role: document.getElementById('user-role').value
+                };
+
+                if (!this.validateSignup(userData)) return;
+
+                this.setLoadingState('signup', true);
+                await this.delay(2000);
+
+                // Reload users from localStorage to check for duplicates
+                this.users = JSON.parse(localStorage.getItem('neuroshield_users') || '[]');
+                
+                if (this.users.find(u => u.email === userData.email)) {
+                    this.showNotification('This Neural ID is already registered in the system. Please use Access tab to login.', 'error');
+                    this.setLoadingState('signup', false);
+                    return;
+                }
+
+                const newUser = {
+                    id: Date.now(),
+                    ...userData,
+                    provider: 'email',
+                    createdAt: new Date().toISOString()
+                };
+
+                this.users.push(newUser);
+                localStorage.setItem('neuroshield_users', JSON.stringify(this.users));
+                this.currentUser = newUser;
+
+                // Remember this user for next time
+                localStorage.setItem('neuroshield_last_email', newUser.email);
+
+                // After successful registration, switch to Access tab
+                this.switchToAccessTab();
+                this.showNotification('Registration successful! You can now access the system with your credentials.', 'success');
+                this.setLoadingState('signup', false);
+            }
+
+            validateSignup(data) {
+                if (data.password !== data.confirmPassword) {
+                    this.showNotification('Access codes do not match', 'error');
+                    return false;
+                }
+                if (this.calculateStrength(data.password) < 2) {
+                    this.showNotification('Access code security level too low', 'error');
+                    return false;
+                }
+                if (!document.getElementById('terms').checked) {
+                    this.showNotification('Neural Protocol agreement required', 'error');
+                    return false;
+                }
+                return true;
+            }
+
+            setLoadingState(form, loading) {
+                const text = document.getElementById(`${form}-text`);
+                const spinner = document.getElementById(`${form}-spinner`);
+                const button = document.querySelector(`#${form}-form button[type="submit"]`);
+
+                if (loading) {
+                    text.textContent = form === 'login' ? 'ACCESSING...' : 'REGISTERING...';
+                    spinner.classList.remove('hidden');
+                    button.disabled = true;
+                } else {
+                    text.textContent = form === 'login' ? 'INITIALIZE ACCESS' : 'REGISTER NEURAL ID';
+                    spinner.classList.add('hidden');
+                    button.disabled = false;
+                }
+            }
+
+            showSuccessModal(title, message) {
+                document.getElementById('modal-title').textContent = title;
+                document.getElementById('modal-message').textContent = message;
+                document.getElementById('success-modal').classList.remove('hidden');
+            }
+
+            proceedToDashboard() {
+                document.getElementById('success-modal').classList.add('hidden');
+                localStorage.setItem('neuroshield_current_user', JSON.stringify(this.currentUser));
+                
+                // Generate and display dashboard
+                document.body.innerHTML = this.generateDashboard();
+                this.initializeDashboard();
+            }
+
+            generateDashboard() {
+                const user = this.currentUser;
+                return `
+                <div class="min-h-screen bg-gradient-to-br from-gray-900 via-blue-900 to-purple-900">
+                    <!-- Navigation -->
+                    <nav class="bg-black bg-opacity-50 backdrop-blur-lg border-b border-cyan-500 border-opacity-30">
+                        <div class="max-w-7xl mx-auto px-6">
+                            <div class="flex justify-between items-center h-16">
+                                <div class="flex items-center">
+                                    <div class="text-cyan-400 text-2xl font-bold">
+                                        <i class="fas fa-brain mr-2"></i>NeuroShield
+                                    </div>
+                                    <div class="ml-10 flex space-x-8">
+                                        <button class="nav-btn text-gray-300 hover:text-cyan-400 px-3 py-2 text-sm font-medium" data-section="dashboard">Dashboard</button>
+                                        <button class="nav-btn text-gray-300 hover:text-cyan-400 px-3 py-2 text-sm font-medium" data-section="analysis">Analysis</button>
+                                        <button class="nav-btn text-gray-300 hover:text-cyan-400 px-3 py-2 text-sm font-medium" data-section="training">Training</button>
+                                        <button class="nav-btn text-gray-300 hover:text-cyan-400 px-3 py-2 text-sm font-medium" data-section="chatbot">AI Assistant</button>
+                                    </div>
+                                </div>
+                                <div class="flex items-center space-x-4">
+                                    <div class="text-cyan-300 text-sm">
+                                        <i class="fas fa-circle text-green-400 mr-2"></i>System Online
+                                    </div>
+                                    <div class="text-gray-300 text-sm">
+                                        <div id="live-datetime" class="font-mono"></div>
+                                    </div>
+                                    <div class="flex items-center text-white">
+                                        ${user.avatar ? `<img src="${user.avatar}" class="w-8 h-8 rounded-full mr-2">` : '<i class="fas fa-user-circle text-xl mr-2"></i>'}
+                                        <span>${user.firstName} ${user.lastName}</span>
+                                    </div>
+                                    <button id="logout-btn" class="text-gray-400 hover:text-white">
+                                        <i class="fas fa-sign-out-alt"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </nav>
+
+                    <!-- Main Content -->
+                    <main class="max-w-7xl mx-auto px-6 py-8">
+                        <!-- Dashboard Section -->
+                        <div id="dashboard-section" class="section-content">
+                            <div class="mb-8">
+                                <h1 class="text-4xl font-bold text-white mb-2">Welcome back, ${user.firstName}</h1>
+                                <p class="text-cyan-300 text-lg">Neural Defense System Status: Active</p>
+                            </div>
+
+                            <!-- Stats Grid -->
+                            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 mb-8">
+                                <div class="bg-black bg-opacity-30 backdrop-blur-lg rounded-xl p-6 border border-cyan-500 border-opacity-30">
+                                    <div class="flex items-center justify-between">
+                                        <div>
+                                            <p class="text-cyan-300 text-sm">Threats Detected</p>
+                                            <p class="text-3xl font-bold text-white" id="threats-count">1,247</p>
+                                        </div>
+                                        <i class="fas fa-shield-alt text-red-400 text-3xl"></i>
+                                    </div>
+                                </div>
+                                <div class="bg-black bg-opacity-30 backdrop-blur-lg rounded-xl p-6 border border-cyan-500 border-opacity-30">
+                                    <div class="flex items-center justify-between">
+                                        <div>
+                                            <p class="text-cyan-300 text-sm">Analysis Accuracy</p>
+                                            <p class="text-3xl font-bold text-white" id="accuracy">96.8%</p>
+                                        </div>
+                                        <i class="fas fa-bullseye text-green-400 text-3xl"></i>
+                                    </div>
+                                </div>
+                                <div class="bg-black bg-opacity-30 backdrop-blur-lg rounded-xl p-6 border border-cyan-500 border-opacity-30">
+                                    <div class="flex items-center justify-between">
+                                        <div>
+                                            <p class="text-cyan-300 text-sm">Neural Score</p>
+                                            <p class="text-3xl font-bold text-white" id="neural-score">8.9</p>
+                                        </div>
+                                        <i class="fas fa-brain text-purple-400 text-3xl"></i>
+                                    </div>
+                                </div>
+                                <div class="bg-black bg-opacity-30 backdrop-blur-lg rounded-xl p-6 border border-cyan-500 border-opacity-30">
+                                    <div class="flex items-center justify-between">
+                                        <div>
+                                            <p class="text-cyan-300 text-sm">Active Sessions</p>
+                                            <p class="text-3xl font-bold text-white" id="sessions">42</p>
+                                        </div>
+                                        <i class="fas fa-users text-blue-400 text-3xl"></i>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Action Cards -->
+                            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">
+                                <div class="action-card bg-gradient-to-br from-blue-600 to-purple-600 rounded-xl p-6 text-white cursor-pointer hover:scale-105 transition-transform" data-section="analysis">
+                                    <i class="fas fa-microscope text-3xl mb-4"></i>
+                                    <h3 class="text-xl font-bold mb-2">Content Analysis</h3>
+                                    <p class="text-blue-100">Analyze content for misinformation patterns</p>
+                                </div>
+                                <div class="action-card bg-gradient-to-br from-green-600 to-teal-600 rounded-xl p-6 text-white cursor-pointer hover:scale-105 transition-transform" data-section="training">
+                                    <i class="fas fa-brain text-3xl mb-4"></i>
+                                    <h3 class="text-xl font-bold mb-2">Neural Training</h3>
+                                    <p class="text-green-100">Enhance detection capabilities</p>
+                                </div>
+                                <div class="action-card bg-gradient-to-br from-red-600 to-pink-600 rounded-xl p-6 text-white cursor-pointer hover:scale-105 transition-transform" data-section="deepfake">
+                                    <i class="fas fa-video text-3xl mb-4"></i>
+                                    <h3 class="text-xl font-bold mb-2">Deepfake Detection</h3>
+                                    <p class="text-red-100">Identify AI-generated media</p>
+                                </div>
+                            </div>
+
+                            <!-- Recent Activity -->
+                            <div class="bg-black bg-opacity-30 backdrop-blur-lg rounded-xl p-6 border border-cyan-500 border-opacity-30">
+                                <div class="flex items-center justify-between mb-6">
+                                    <h2 class="text-2xl font-bold text-white">Recent Neural Activity</h2>
+                                    <div class="flex items-center text-green-400">
+                                        <div class="w-2 h-2 bg-green-400 rounded-full animate-pulse mr-2"></div>
+                                        <span class="text-sm">Live Updates</span>
+                                    </div>
+                                </div>
+                                <div id="activity-feed" class="space-y-4">
+                                    <div class="flex items-center p-4 bg-gray-800 bg-opacity-50 rounded-lg">
+                                        <div class="w-10 h-10 bg-blue-600 rounded-full flex items-center justify-center mr-4">
+                                            <i class="fas fa-search text-white"></i>
+                                        </div>
+                                        <div class="flex-1">
+                                            <p class="text-white font-medium">Content Analysis Completed</p>
+                                            <p class="text-gray-400 text-sm">Suspicious patterns detected in social media post</p>
+                                        </div>
+                                        <span class="text-cyan-400 text-sm">2 min ago</span>
+                                    </div>
+                                    <div class="flex items-center p-4 bg-gray-800 bg-opacity-50 rounded-lg">
+                                        <div class="w-10 h-10 bg-green-600 rounded-full flex items-center justify-center mr-4">
+                                            <i class="fas fa-shield text-white"></i>
+                                        </div>
+                                        <div class="flex-1">
+                                            <p class="text-white font-medium">Threat Neutralized</p>
+                                            <p class="text-gray-400 text-sm">Misinformation campaign blocked successfully</p>
+                                        </div>
+                                        <span class="text-cyan-400 text-sm">15 min ago</span>
+                                    </div>
+                                    <div class="flex items-center p-4 bg-gray-800 bg-opacity-50 rounded-lg">
+                                        <div class="w-10 h-10 bg-purple-600 rounded-full flex items-center justify-center mr-4">
+                                            <i class="fas fa-brain text-white"></i>
+                                        </div>
+                                        <div class="flex-1">
+                                            <p class="text-white font-medium">Neural Network Updated</p>
+                                            <p class="text-gray-400 text-sm">Detection algorithms enhanced with new patterns</p>
+                                        </div>
+                                        <span class="text-cyan-400 text-sm">1 hour ago</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Content Analysis Section -->
+                        <div id="analysis-section" class="section-content hidden">
+                            <div class="mb-8">
+                                <h1 class="text-4xl font-bold text-white mb-2">Content Analysis</h1>
+                                <p class="text-cyan-300 text-lg">AI-Powered Misinformation Detection</p>
+                            </div>
+
+                            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
+                                <!-- Text Analysis -->
+                                <div class="bg-black bg-opacity-30 backdrop-blur-lg rounded-xl p-6 border border-cyan-500 border-opacity-30">
+                                    <h3 class="text-xl font-bold text-white mb-4">
+                                        <i class="fas fa-file-text text-blue-400 mr-2"></i>Text Analysis
+                                    </h3>
+                                    <textarea id="text-input" placeholder="Paste text content here for analysis..." 
+                                              class="w-full h-32 bg-gray-800 text-white p-4 rounded-lg border border-gray-600 focus:border-cyan-400 focus:outline-none resize-none"></textarea>
+                                    <button id="analyze-text" class="mt-4 bg-gradient-to-r from-blue-500 to-purple-500 text-white px-6 py-2 rounded-lg hover:from-blue-600 hover:to-purple-600 transition-all">
+                                        <i class="fas fa-search mr-2"></i>Analyze Text
+                                    </button>
+                                </div>
+
+                                <!-- URL Analysis -->
+                                <div class="bg-black bg-opacity-30 backdrop-blur-lg rounded-xl p-6 border border-cyan-500 border-opacity-30">
+                                    <h3 class="text-xl font-bold text-white mb-4">
+                                        <i class="fas fa-link text-green-400 mr-2"></i>URL Analysis
+                                    </h3>
+                                    <input id="url-input" type="url" placeholder="Enter URL to analyze..." 
+                                           class="w-full bg-gray-800 text-white p-4 rounded-lg border border-gray-600 focus:border-cyan-400 focus:outline-none">
+                                    <button id="analyze-url" class="mt-4 bg-gradient-to-r from-green-500 to-teal-500 text-white px-6 py-2 rounded-lg hover:from-green-600 hover:to-teal-600 transition-all">
+                                        <i class="fas fa-globe mr-2"></i>Analyze URL
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Media Analysis Section -->
+                            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                                <!-- Image Analysis -->
+                                <div class="bg-black bg-opacity-30 backdrop-blur-lg rounded-xl p-6 border border-cyan-500 border-opacity-30">
+                                    <h3 class="text-xl font-bold text-white mb-4">
+                                        <i class="fas fa-image text-purple-400 mr-2"></i>Image Analysis
+                                    </h3>
+                                    <div class="border-2 border-dashed border-gray-600 rounded-lg p-6 text-center mb-4">
+                                        <i class="fas fa-camera text-4xl text-gray-400 mb-3"></i>
+                                        <p class="text-gray-300 mb-3">Drop image here or click to upload</p>
+                                        <input type="file" id="image-upload" accept="image/*" class="hidden">
+                                        <button onclick="document.getElementById('image-upload').click()" 
+                                                class="bg-gradient-to-r from-purple-500 to-pink-500 text-white px-4 py-2 rounded-lg hover:from-purple-600 hover:to-pink-600 transition-all text-sm">
+                                            <i class="fas fa-upload mr-2"></i>Select Image
+                                        </button>
+                                    </div>
+                                    <div id="image-preview" class="hidden mb-4">
+                                        <img id="preview-img" class="w-full h-48 object-cover rounded-lg border border-gray-600">
+                                        <div class="mt-2 text-sm text-gray-400" id="image-info"></div>
+                                    </div>
+                                    <button id="analyze-image" class="w-full bg-gradient-to-r from-purple-500 to-pink-500 text-white px-6 py-2 rounded-lg hover:from-purple-600 hover:to-pink-600 transition-all disabled:opacity-50" disabled>
+                                        <i class="fas fa-search mr-2"></i>Analyze Image
+                                    </button>
+                                </div>
+
+                                <!-- Video Analysis -->
+                                <div class="bg-black bg-opacity-30 backdrop-blur-lg rounded-xl p-6 border border-cyan-500 border-opacity-30">
+                                    <h3 class="text-xl font-bold text-white mb-4">
+                                        <i class="fas fa-video text-red-400 mr-2"></i>Video Analysis
+                                    </h3>
+                                    <div class="border-2 border-dashed border-gray-600 rounded-lg p-6 text-center mb-4">
+                                        <i class="fas fa-film text-4xl text-gray-400 mb-3"></i>
+                                        <p class="text-gray-300 mb-3">Drop video here or click to upload</p>
+                                        <input type="file" id="video-upload" accept="video/*" class="hidden">
+                                        <button onclick="document.getElementById('video-upload').click()" 
+                                                class="bg-gradient-to-r from-red-500 to-orange-500 text-white px-4 py-2 rounded-lg hover:from-red-600 hover:to-orange-600 transition-all text-sm">
+                                            <i class="fas fa-upload mr-2"></i>Select Video
+                                        </button>
+                                    </div>
+                                    <div id="video-preview" class="hidden mb-4">
+                                        <video id="preview-video" class="w-full h-48 object-cover rounded-lg border border-gray-600" controls></video>
+                                        <div class="mt-2 text-sm text-gray-400" id="video-info"></div>
+                                    </div>
+                                    <button id="analyze-video" class="w-full bg-gradient-to-r from-red-500 to-orange-500 text-white px-6 py-2 rounded-lg hover:from-red-600 hover:to-orange-600 transition-all disabled:opacity-50" disabled>
+                                        <i class="fas fa-search mr-2"></i>Analyze Video
+                                    </button>
+                                </div>
+                            </div>
+
+                            <!-- Analysis Results -->
+                            <div id="analysis-results" class="mt-8 bg-black bg-opacity-30 backdrop-blur-lg rounded-xl p-6 border border-cyan-500 border-opacity-30 hidden">
+                                <h3 class="text-xl font-bold text-white mb-4">Analysis Results</h3>
+                                <div id="results-content"></div>
+                            </div>
+                        </div>
+
+                        <!-- Neural Training Section -->
+                        <div id="training-section" class="section-content hidden">
+                            <div class="mb-8">
+                                <h1 class="text-4xl font-bold text-white mb-2">Neural Training</h1>
+                                <p class="text-cyan-300 text-lg">Enhance Your Misinformation Detection Skills</p>
+                            </div>
+
+                            <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                                <!-- Training Modules -->
+                                <div class="lg:col-span-2">
+                                    <div class="bg-black bg-opacity-30 backdrop-blur-lg rounded-xl p-6 border border-cyan-500 border-opacity-30">
+                                        <h3 class="text-xl font-bold text-white mb-6">Training Modules</h3>
+                                        <div class="space-y-4">
+                                            <div class="training-module bg-gray-800 bg-opacity-50 p-4 rounded-lg cursor-pointer hover:bg-opacity-70 transition-all" data-module="bias">
+                                                <div class="flex items-center justify-between">
+                                                    <div>
+                                                        <h4 class="text-white font-semibold">Bias Detection</h4>
+                                                        <p class="text-gray-400 text-sm">Learn to identify cognitive biases in content</p>
+                                                    </div>
+                                                    <div class="text-cyan-400">
+                                                        <i class="fas fa-brain text-2xl"></i>
+                                                    </div>
+                                                </div>
+                                                <div class="mt-3 bg-gray-700 rounded-full h-2">
+                                                    <div class="bg-cyan-400 h-2 rounded-full" style="width: 75%"></div>
+                                                </div>
+                                                <p class="text-xs text-gray-400 mt-1">Progress: 75%</p>
+                                            </div>
+
+                                            <div class="training-module bg-gray-800 bg-opacity-50 p-4 rounded-lg cursor-pointer hover:bg-opacity-70 transition-all" data-module="sources">
+                                                <div class="flex items-center justify-between">
+                                                    <div>
+                                                        <h4 class="text-white font-semibold">Source Verification</h4>
+                                                        <p class="text-gray-400 text-sm">Master the art of fact-checking sources</p>
+                                                    </div>
+                                                    <div class="text-green-400">
+                                                        <i class="fas fa-check-circle text-2xl"></i>
+                                                    </div>
+                                                </div>
+                                                <div class="mt-3 bg-gray-700 rounded-full h-2">
+                                                    <div class="bg-green-400 h-2 rounded-full" style="width: 100%"></div>
+                                                </div>
+                                                <p class="text-xs text-gray-400 mt-1">Completed</p>
+                                            </div>
+
+                                            <div class="training-module bg-gray-800 bg-opacity-50 p-4 rounded-lg cursor-pointer hover:bg-opacity-70 transition-all" data-module="manipulation">
+                                                <div class="flex items-center justify-between">
+                                                    <div>
+                                                        <h4 class="text-white font-semibold">Media Manipulation</h4>
+                                                        <p class="text-gray-400 text-sm">Detect altered images and videos</p>
+                                                    </div>
+                                                    <div class="text-purple-400">
+                                                        <i class="fas fa-image text-2xl"></i>
+                                                    </div>
+                                                </div>
+                                                <div class="mt-3 bg-gray-700 rounded-full h-2">
+                                                    <div class="bg-purple-400 h-2 rounded-full" style="width: 45%"></div>
+                                                </div>
+                                                <p class="text-xs text-gray-400 mt-1">Progress: 45%</p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Training Stats -->
+                                <div class="space-y-6">
+                                    <div class="bg-black bg-opacity-30 backdrop-blur-lg rounded-xl p-6 border border-cyan-500 border-opacity-30">
+                                        <h3 class="text-lg font-bold text-white mb-4">Your Progress</h3>
+                                        <div class="space-y-4">
+                                            <div>
+                                                <div class="flex justify-between text-sm mb-1">
+                                                    <span class="text-gray-300">Overall Progress</span>
+                                                    <span class="text-cyan-400">73%</span>
+                                                </div>
+                                                <div class="bg-gray-700 rounded-full h-2">
+                                                    <div class="bg-cyan-400 h-2 rounded-full" style="width: 73%"></div>
+                                                </div>
+                                            </div>
+                                            <div class="text-center">
+                                                <div class="text-2xl font-bold text-white">Level 7</div>
+                                                <div class="text-sm text-gray-400">Advanced Analyst</div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+                                    <div class="bg-black bg-opacity-30 backdrop-blur-lg rounded-xl p-6 border border-cyan-500 border-opacity-30">
+                                        <h3 class="text-lg font-bold text-white mb-4">Achievements</h3>
+                                        <div class="grid grid-cols-3 gap-2">
+                                            <div class="text-center">
+                                                <div class="w-12 h-12 bg-yellow-500 rounded-full flex items-center justify-center mx-auto mb-2">
+                                                    <i class="fas fa-star text-white"></i>
+                                                </div>
+                                                <div class="text-xs text-gray-400">Expert</div>
+                                            </div>
+                                            <div class="text-center">
+                                                <div class="w-12 h-12 bg-blue-500 rounded-full flex items-center justify-center mx-auto mb-2">
+                                                    <i class="fas fa-shield text-white"></i>
+                                                </div>
+                                                <div class="text-xs text-gray-400">Guardian</div>
+                                            </div>
+                                            <div class="text-center">
+                                                <div class="w-12 h-12 bg-green-500 rounded-full flex items-center justify-center mx-auto mb-2">
+                                                    <i class="fas fa-eye text-white"></i>
+                                                </div>
+                                                <div class="text-xs text-gray-400">Detector</div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Deepfake Detection Section -->
+                        <div id="deepfake-section" class="section-content hidden">
+                            <div class="mb-8">
+                                <h1 class="text-4xl font-bold text-white mb-2">Deepfake Detection</h1>
+                                <p class="text-cyan-300 text-lg">Advanced AI-Generated Media Detection</p>
+                            </div>
+
+                            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                                <!-- Upload Section -->
+                                <div class="bg-black bg-opacity-30 backdrop-blur-lg rounded-xl p-6 border border-cyan-500 border-opacity-30">
+                                    <h3 class="text-xl font-bold text-white mb-4">
+                                        <i class="fas fa-upload text-red-400 mr-2"></i>Media Upload
+                                    </h3>
+                                    <div class="border-2 border-dashed border-gray-600 rounded-lg p-8 text-center">
+                                        <i class="fas fa-cloud-upload-alt text-4xl text-gray-400 mb-4"></i>
+                                        <p class="text-gray-300 mb-4">Drag & drop media files here or click to browse</p>
+                                        <input type="file" id="media-upload" accept="image/*,video/*" class="hidden">
+                                        <button onclick="document.getElementById('media-upload').click()" 
+                                                class="bg-gradient-to-r from-red-500 to-pink-500 text-white px-6 py-2 rounded-lg hover:from-red-600 hover:to-pink-600 transition-all">
+                                            Select Files
+                                        </button>
+                                    </div>
+                                    <div class="mt-4 text-sm text-gray-400">
+                                        <p>Supported formats: JPG, PNG, MP4, AVI</p>
+                                        <p>Max file size: 50MB</p>
+                                    </div>
+                                </div>
+
+                                <!-- Detection Results -->
+                                <div class="bg-black bg-opacity-30 backdrop-blur-lg rounded-xl p-6 border border-cyan-500 border-opacity-30">
+                                    <h3 class="text-xl font-bold text-white mb-4">
+                                        <i class="fas fa-search text-purple-400 mr-2"></i>Detection Results
+                                    </h3>
+                                    <div id="deepfake-results" class="text-center text-gray-400">
+                                        <i class="fas fa-robot text-6xl mb-4"></i>
+                                        <p>Upload media to begin deepfake analysis</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Detection History -->
+                            <div class="mt-8 bg-black bg-opacity-30 backdrop-blur-lg rounded-xl p-6 border border-cyan-500 border-opacity-30">
+                                <h3 class="text-xl font-bold text-white mb-4">Recent Detections</h3>
+                                <div class="space-y-3">
+                                    <div class="flex items-center justify-between p-3 bg-gray-800 bg-opacity-50 rounded-lg">
+                                        <div class="flex items-center">
+                                            <i class="fas fa-image text-blue-400 mr-3"></i>
+                                            <div>
+                                                <p class="text-white text-sm">celebrity_photo.jpg</p>
+                                                <p class="text-gray-400 text-xs">2 hours ago</p>
+                                            </div>
+                                        </div>
+                                        <div class="text-right">
+                                            <span class="text-red-400 font-semibold">98% Deepfake</span>
+                                            <p class="text-xs text-gray-400">High confidence</p>
+                                        </div>
+                                    </div>
+                                    <div class="flex items-center justify-between p-3 bg-gray-800 bg-opacity-50 rounded-lg">
+                                        <div class="flex items-center">
+                                            <i class="fas fa-video text-purple-400 mr-3"></i>
+                                            <div>
+                                                <p class="text-white text-sm">news_interview.mp4</p>
+                                                <p class="text-gray-400 text-xs">5 hours ago</p>
+                                            </div>
+                                        </div>
+                                        <div class="text-right">
+                                            <span class="text-green-400 font-semibold">12% Deepfake</span>
+                                            <p class="text-xs text-gray-400">Likely authentic</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- AI Chatbot Section -->
+                        <div id="chatbot-section" class="section-content hidden">
+                            <div class="mb-8">
+                                <h1 class="text-4xl font-bold text-white mb-2">AI Assistant</h1>
+                                <p class="text-cyan-300 text-lg">Ask questions about misinformation and get expert guidance</p>
+                            </div>
+
+                            <div class="bg-black bg-opacity-30 backdrop-blur-lg rounded-xl border border-cyan-500 border-opacity-30 h-96 flex flex-col">
+                                <!-- Chat Header -->
+                                <div class="p-4 border-b border-gray-600">
+                                    <div class="flex items-center">
+                                        <div class="w-10 h-10 bg-gradient-to-br from-cyan-400 to-blue-500 rounded-full flex items-center justify-center mr-3">
+                                            <i class="fas fa-robot text-white"></i>
+                                        </div>
+                                        <div>
+                                            <h3 class="text-white font-semibold">NeuroShield AI</h3>
+                                            <p class="text-green-400 text-sm">
+                                                <i class="fas fa-circle text-xs mr-1"></i>Online
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Chat Messages -->
+                                <div id="chat-messages" class="flex-1 p-4 overflow-y-auto space-y-4">
+                                    <div class="flex items-start">
+                                        <div class="w-8 h-8 bg-gradient-to-br from-cyan-400 to-blue-500 rounded-full flex items-center justify-center mr-3 flex-shrink-0">
+                                            <i class="fas fa-robot text-white text-sm"></i>
+                                        </div>
+                                        <div class="bg-gray-800 bg-opacity-50 rounded-lg p-3 max-w-xs">
+                                            <p class="text-white text-sm">Hello! I'm your AI assistant specialized in misinformation detection. Ask me anything about fake news, deepfakes, bias detection, or fact-checking techniques!</p>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <!-- Chat Input -->
+                                <div class="p-4 border-t border-gray-600">
+                                    <div class="flex space-x-2">
+                                        <input id="chat-input" type="text" placeholder="Ask about misinformation, deepfakes, fact-checking..." 
+                                               class="flex-1 bg-gray-800 text-white p-3 rounded-lg border border-gray-600 focus:border-cyan-400 focus:outline-none">
+                                        <button id="send-message" class="bg-gradient-to-r from-cyan-500 to-blue-500 text-white px-6 py-3 rounded-lg hover:from-cyan-600 hover:to-blue-600 transition-all">
+                                            <i class="fas fa-paper-plane"></i>
+                                        </button>
+                                    </div>
+                                    <div class="mt-2 flex flex-wrap gap-2">
+                                        <button class="quick-question text-xs bg-gray-700 text-gray-300 px-3 py-1 rounded-full hover:bg-gray-600 transition-all">
+                                            How to spot fake news?
+                                        </button>
+                                        <button class="quick-question text-xs bg-gray-700 text-gray-300 px-3 py-1 rounded-full hover:bg-gray-600 transition-all">
+                                            What are deepfakes?
+                                        </button>
+                                        <button class="quick-question text-xs bg-gray-700 text-gray-300 px-3 py-1 rounded-full hover:bg-gray-600 transition-all">
+                                            Fact-checking tips
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </main>
+                </div>
+                `;
+            }
+
+            initializeDashboard() {
+                // Add logout functionality
+                document.getElementById('logout-btn').addEventListener('click', () => {
+                    localStorage.removeItem('neuroshield_current_user');
+                    location.reload();
+                });
+
+                // Navigation functionality
+                this.setupNavigation();
+                
+                // Content analysis functionality
+                this.setupContentAnalysis();
+                
+                // Training functionality
+                this.setupTraining();
+                
+                // Deepfake detection functionality
+                this.setupDeepfakeDetection();
+                
+                // AI Chatbot functionality
+                this.setupChatbot();
+
+                // Animate counters
+                this.animateCounters();
+
+                // Initialize live updates
+                this.initializeLiveUpdates();
+
+                // Start live clock
+                this.startLiveClock();
+            }
+
+            setupNavigation() {
+                // Navigation buttons
+                document.querySelectorAll('.nav-btn').forEach(btn => {
+                    btn.addEventListener('click', (e) => {
+                        const section = e.target.getAttribute('data-section');
+                        this.showSection(section);
+                        
+                        // Update active nav button
+                        document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('text-cyan-400'));
+                        e.target.classList.add('text-cyan-400');
+                    });
+                });
+
+                // Action cards
+                document.querySelectorAll('.action-card').forEach(card => {
+                    card.addEventListener('click', (e) => {
+                        const section = e.currentTarget.getAttribute('data-section');
+                        this.showSection(section);
+                    });
+                });
+            }
+
+            showSection(sectionName) {
+                // Hide all sections
+                document.querySelectorAll('.section-content').forEach(section => {
+                    section.classList.add('hidden');
+                });
+
+                // Show target section
+                const targetSection = document.getElementById(`${sectionName}-section`);
+                if (targetSection) {
+                    targetSection.classList.remove('hidden');
+                }
+            }
+
+            setupContentAnalysis() {
+                const analyzeTextBtn = document.getElementById('analyze-text');
+                const analyzeUrlBtn = document.getElementById('analyze-url');
+                const analyzeImageBtn = document.getElementById('analyze-image');
+                const analyzeVideoBtn = document.getElementById('analyze-video');
+                const textInput = document.getElementById('text-input');
+                const urlInput = document.getElementById('url-input');
+                const imageUpload = document.getElementById('image-upload');
+                const videoUpload = document.getElementById('video-upload');
+                const resultsDiv = document.getElementById('analysis-results');
+                const resultsContent = document.getElementById('results-content');
+
+                if (analyzeTextBtn) {
+                    analyzeTextBtn.addEventListener('click', async () => {
+                        const text = textInput.value.trim();
+                        if (!text) {
+                            this.showNotification('Please enter text to analyze', 'error');
+                            return;
+                        }
+
+                        analyzeTextBtn.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i>Analyzing...';
+                        analyzeTextBtn.disabled = true;
+
+                        await this.delay(2000);
+
+                        const analysis = this.analyzeText(text);
+                        this.displayAnalysisResults(analysis, resultsDiv, resultsContent);
+
+                        analyzeTextBtn.innerHTML = '<i class="fas fa-search mr-2"></i>Analyze Text';
+                        analyzeTextBtn.disabled = false;
+                    });
+                }
+
+                if (analyzeUrlBtn) {
+                    analyzeUrlBtn.addEventListener('click', async () => {
+                        const url = urlInput.value.trim();
+                        if (!url) {
+                            this.showNotification('Please enter a URL to analyze', 'error');
+                            return;
+                        }
+
+                        analyzeUrlBtn.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i>Analyzing...';
+                        analyzeUrlBtn.disabled = true;
+
+                        await this.delay(2500);
+
+                        const analysis = this.analyzeUrl(url);
+                        this.displayAnalysisResults(analysis, resultsDiv, resultsContent);
+
+                        analyzeUrlBtn.innerHTML = '<i class="fas fa-globe mr-2"></i>Analyze URL';
+                        analyzeUrlBtn.disabled = false;
+                    });
+                }
+
+                // Image Upload and Analysis
+                if (imageUpload) {
+                    imageUpload.addEventListener('change', (e) => {
+                        const file = e.target.files[0];
+                        if (file) {
+                            this.handleImageUpload(file);
+                        }
+                    });
+
+                    // Drag and drop for images
+                    const imageDropZone = imageUpload.parentElement;
+                    imageDropZone.addEventListener('dragover', (e) => {
+                        e.preventDefault();
+                        imageDropZone.classList.add('border-cyan-400', 'bg-cyan-900', 'bg-opacity-20');
+                    });
+
+                    imageDropZone.addEventListener('dragleave', (e) => {
+                        e.preventDefault();
+                        imageDropZone.classList.remove('border-cyan-400', 'bg-cyan-900', 'bg-opacity-20');
+                    });
+
+                    imageDropZone.addEventListener('drop', (e) => {
+                        e.preventDefault();
+                        imageDropZone.classList.remove('border-cyan-400', 'bg-cyan-900', 'bg-opacity-20');
+                        const file = e.dataTransfer.files[0];
+                        if (file && file.type.startsWith('image/')) {
+                            this.handleImageUpload(file);
+                        }
+                    });
+                }
+
+                if (analyzeImageBtn) {
+                    analyzeImageBtn.addEventListener('click', async () => {
+                        const file = imageUpload.files[0];
+                        if (!file) {
+                            this.showNotification('Please select an image to analyze', 'error');
+                            return;
+                        }
+
+                        analyzeImageBtn.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i>Analyzing...';
+                        analyzeImageBtn.disabled = true;
+
+                        await this.delay(3000);
+
+                        const analysis = await this.analyzeImage(file);
+                        this.displayAnalysisResults(analysis, resultsDiv, resultsContent);
+
+                        analyzeImageBtn.innerHTML = '<i class="fas fa-search mr-2"></i>Analyze Image';
+                        analyzeImageBtn.disabled = false;
+                    });
+                }
+
+                // Video Upload and Analysis
+                if (videoUpload) {
+                    videoUpload.addEventListener('change', (e) => {
+                        const file = e.target.files[0];
+                        if (file) {
+                            this.handleVideoUpload(file);
+                        }
+                    });
+
+                    // Drag and drop for videos
+                    const videoDropZone = videoUpload.parentElement;
+                    videoDropZone.addEventListener('dragover', (e) => {
+                        e.preventDefault();
+                        videoDropZone.classList.add('border-cyan-400', 'bg-cyan-900', 'bg-opacity-20');
+                    });
+
+                    videoDropZone.addEventListener('dragleave', (e) => {
+                        e.preventDefault();
+                        videoDropZone.classList.remove('border-cyan-400', 'bg-cyan-900', 'bg-opacity-20');
+                    });
+
+                    videoDropZone.addEventListener('drop', (e) => {
+                        e.preventDefault();
+                        videoDropZone.classList.remove('border-cyan-400', 'bg-cyan-900', 'bg-opacity-20');
+                        const file = e.dataTransfer.files[0];
+                        if (file && file.type.startsWith('video/')) {
+                            this.handleVideoUpload(file);
+                        }
+                    });
+                }
+
+                if (analyzeVideoBtn) {
+                    analyzeVideoBtn.addEventListener('click', async () => {
+                        const file = videoUpload.files[0];
+                        if (!file) {
+                            this.showNotification('Please select a video to analyze', 'error');
+                            return;
+                        }
+
+                        analyzeVideoBtn.innerHTML = '<i class="fas fa-spinner fa-spin mr-2"></i>Analyzing...';
+                        analyzeVideoBtn.disabled = true;
+
+                        await this.delay(4000);
+
+                        const analysis = await this.analyzeVideo(file);
+                        this.displayAnalysisResults(analysis, resultsDiv, resultsContent);
+
+                        analyzeVideoBtn.innerHTML = '<i class="fas fa-search mr-2"></i>Analyze Video';
+                        analyzeVideoBtn.disabled = false;
+                    });
+                }
+            }
+
+            analyzeText(text) {
+                // Simulate AI analysis
+                const suspiciousWords = ['breaking', 'urgent', 'shocking', 'exclusive', 'leaked', 'secret'];
+                const biasWords = ['always', 'never', 'all', 'none', 'everyone', 'nobody'];
+                
+                let suspiciousCount = 0;
+                let biasCount = 0;
+                
+                suspiciousWords.forEach(word => {
+                    if (text.toLowerCase().includes(word)) suspiciousCount++;
+                });
+                
+                biasWords.forEach(word => {
+                    if (text.toLowerCase().includes(word)) biasCount++;
+                });
+
+                const riskScore = Math.min(((suspiciousCount * 20) + (biasCount * 15)), 100);
+                const sentiment = text.length > 200 ? 'Detailed' : 'Brief';
+                
+                return {
+                    type: 'text',
+                    riskScore,
+                    sentiment,
+                    suspiciousWords: suspiciousCount,
+                    biasIndicators: biasCount,
+                    wordCount: text.split(' ').length,
+                    recommendations: this.getRecommendations(riskScore)
+                };
+            }
+
+            analyzeUrl(url) {
+                // Simulate URL analysis
+                const domain = new URL(url).hostname;
+                const trustedDomains = ['bbc.com', 'reuters.com', 'ap.org', 'npr.org'];
+                const suspiciousDomains = ['fakenews.com', 'clickbait.net', 'conspiracy.org'];
+                
+                let riskScore = 30; // Base risk
+                
+                if (trustedDomains.some(d => domain.includes(d))) {
+                    riskScore = Math.max(riskScore - 25, 5);
+                } else if (suspiciousDomains.some(d => domain.includes(d))) {
+                    riskScore = Math.min(riskScore + 40, 95);
+                }
+
+                return {
+                    type: 'url',
+                    domain,
+                    riskScore,
+                    ssl: url.startsWith('https'),
+                    domainAge: Math.floor(Math.random() * 10) + 1,
+                    reputation: riskScore < 30 ? 'Good' : riskScore < 60 ? 'Moderate' : 'Poor',
+                    recommendations: this.getRecommendations(riskScore)
+                };
+            }
+
+            getRecommendations(riskScore) {
+                if (riskScore < 30) {
+                    return ['Content appears reliable', 'Cross-reference with other sources', 'Check publication date'];
+                } else if (riskScore < 60) {
+                    return ['Verify with multiple sources', 'Check author credentials', 'Look for bias indicators'];
+                } else {
+                    return ['High risk of misinformation', 'Avoid sharing without verification', 'Consult fact-checking sites'];
+                }
+            }
+
+            handleImageUpload(file) {
+                const preview = document.getElementById('image-preview');
+                const previewImg = document.getElementById('preview-img');
+                const imageInfo = document.getElementById('image-info');
+                const analyzeBtn = document.getElementById('analyze-image');
+
+                // Validate file size (max 10MB)
+                if (file.size > 10 * 1024 * 1024) {
+                    this.showNotification('Image file too large. Maximum size is 10MB.', 'error');
+                    return;
+                }
+
+                // Create file URL and display preview
+                const fileURL = URL.createObjectURL(file);
+                previewImg.src = fileURL;
+                
+                // Display file info
+                const fileSize = (file.size / 1024 / 1024).toFixed(2);
+                imageInfo.innerHTML = `
+                    <div class="flex justify-between">
+                        <span>File: ${file.name}</span>
+                        <span>Size: ${fileSize} MB</span>
+                    </div>
+                    <div class="flex justify-between mt-1">
+                        <span>Type: ${file.type}</span>
+                        <span class="text-green-400">Ready for analysis</span>
+                    </div>
+                `;
+
+                preview.classList.remove('hidden');
+                analyzeBtn.disabled = false;
+
+                // Clean up previous URL
+                previewImg.onload = () => URL.revokeObjectURL(fileURL);
+            }
+
+            handleVideoUpload(file) {
+                const preview = document.getElementById('video-preview');
+                const previewVideo = document.getElementById('preview-video');
+                const videoInfo = document.getElementById('video-info');
+                const analyzeBtn = document.getElementById('analyze-video');
+
+                // Validate file size (max 50MB)
+                if (file.size > 50 * 1024 * 1024) {
+                    this.showNotification('Video file too large. Maximum size is 50MB.', 'error');
+                    return;
+                }
+
+                // Create file URL and display preview
+                const fileURL = URL.createObjectURL(file);
+                previewVideo.src = fileURL;
+                
+                // Display file info
+                const fileSize = (file.size / 1024 / 1024).toFixed(2);
+                videoInfo.innerHTML = `
+                    <div class="flex justify-between">
+                        <span>File: ${file.name}</span>
+                        <span>Size: ${fileSize} MB</span>
+                    </div>
+                    <div class="flex justify-between mt-1">
+                        <span>Type: ${file.type}</span>
+                        <span class="text-green-400">Ready for analysis</span>
+                    </div>
+                `;
+
+                preview.classList.remove('hidden');
+                analyzeBtn.disabled = false;
+
+                // Clean up previous URL when video loads
+                previewVideo.onloadeddata = () => {
+                    const duration = Math.floor(previewVideo.duration);
+                    const minutes = Math.floor(duration / 60);
+                    const seconds = duration % 60;
+                    videoInfo.innerHTML += `
+                        <div class="mt-1">
+                            <span>Duration: ${minutes}:${seconds.toString().padStart(2, '0')}</span>
+                        </div>
+                    `;
+                };
+            }
+
+            async analyzeImage(file) {
+                // Simulate advanced image analysis
+                const fileName = file.name.toLowerCase();
+                const fileSize = file.size;
+                
+                // Simulate AI-based analysis factors
+                const suspiciousFactors = {
+                    compression: Math.random() * 100,
+                    metadata: Math.random() * 100,
+                    pixelAnalysis: Math.random() * 100,
+                    faceConsistency: Math.random() * 100,
+                    lightingAnalysis: Math.random() * 100
+                };
+
+                // Calculate risk score based on various factors
+                let riskScore = 20; // Base risk
+
+                // File name analysis
+                if (fileName.includes('fake') || fileName.includes('edited') || fileName.includes('photoshop')) {
+                    riskScore += 30;
+                }
+
+                // Simulated technical analysis
+                if (suspiciousFactors.compression > 80) riskScore += 15;
+                if (suspiciousFactors.metadata < 20) riskScore += 20;
+                if (suspiciousFactors.pixelAnalysis > 75) riskScore += 25;
+                if (suspiciousFactors.faceConsistency < 30) riskScore += 20;
+                if (suspiciousFactors.lightingAnalysis > 70) riskScore += 15;
+
+                riskScore = Math.min(riskScore, 95);
+
+                // Determine authenticity
+                const isAuthentic = riskScore < 50;
+                const confidence = Math.floor(Math.random() * 20) + 80;
+
+                return {
+                    type: 'image',
+                    fileName: file.name,
+                    fileSize: (fileSize / 1024 / 1024).toFixed(2) + ' MB',
+                    riskScore,
+                    isAuthentic,
+                    confidence,
+                    analysis: {
+                        compression: suspiciousFactors.compression.toFixed(1),
+                        metadata: suspiciousFactors.metadata > 50 ? 'Present' : 'Limited',
+                        pixelAnalysis: suspiciousFactors.pixelAnalysis > 60 ? 'Anomalies detected' : 'Normal patterns',
+                        faceConsistency: suspiciousFactors.faceConsistency > 50 ? 'Consistent' : 'Inconsistent',
+                        lightingAnalysis: suspiciousFactors.lightingAnalysis > 60 ? 'Unnatural' : 'Natural'
+                    },
+                    recommendations: this.getMediaRecommendations(riskScore, 'image')
+                };
+            }
+
+            async analyzeVideo(file) {
+                // Simulate advanced video analysis
+                const fileName = file.name.toLowerCase();
+                const fileSize = file.size;
+                
+                // Simulate AI-based video analysis factors
+                const suspiciousFactors = {
+                    frameConsistency: Math.random() * 100,
+                    audioSync: Math.random() * 100,
+                    faceTracking: Math.random() * 100,
+                    temporalAnomalies: Math.random() * 100,
+                    compressionArtifacts: Math.random() * 100
+                };
+
+                // Calculate risk score based on various factors
+                let riskScore = 25; // Base risk for video
+
+                // File name analysis
+                if (fileName.includes('deepfake') || fileName.includes('fake') || fileName.includes('generated')) {
+                    riskScore += 40;
+                }
+
+                // Simulated technical analysis
+                if (suspiciousFactors.frameConsistency < 30) riskScore += 25;
+                if (suspiciousFactors.audioSync < 40) riskScore += 20;
+                if (suspiciousFactors.faceTracking < 35) riskScore += 30;
+                if (suspiciousFactors.temporalAnomalies > 70) riskScore += 20;
+                if (suspiciousFactors.compressionArtifacts > 80) riskScore += 15;
+
+                riskScore = Math.min(riskScore, 98);
+
+                // Determine authenticity
+                const isAuthentic = riskScore < 55;
+                const confidence = Math.floor(Math.random() * 15) + 85;
+
+                return {
+                    type: 'video',
+                    fileName: file.name,
+                    fileSize: (fileSize / 1024 / 1024).toFixed(2) + ' MB',
+                    riskScore,
+                    isAuthentic,
+                    confidence,
+                    analysis: {
+                        frameConsistency: suspiciousFactors.frameConsistency > 60 ? 'Consistent' : 'Inconsistent',
+                        audioSync: suspiciousFactors.audioSync > 50 ? 'Synchronized' : 'Desynchronized',
+                        faceTracking: suspiciousFactors.faceTracking > 50 ? 'Natural' : 'Artificial patterns',
+                        temporalAnomalies: suspiciousFactors.temporalAnomalies > 60 ? 'Detected' : 'None found',
+                        compressionArtifacts: suspiciousFactors.compressionArtifacts > 60 ? 'High' : 'Normal'
+                    },
+                    recommendations: this.getMediaRecommendations(riskScore, 'video')
+                };
+            }
+
+            getMediaRecommendations(riskScore, mediaType) {
+                const baseRecommendations = {
+                    low: [
+                        `${mediaType === 'image' ? 'Image' : 'Video'} appears authentic`,
+                        'Verify source and context',
+                        'Check for reverse image/video searches'
+                    ],
+                    medium: [
+                        'Moderate risk detected - verify carefully',
+                        'Cross-reference with original sources',
+                        'Look for additional verification markers',
+                        'Check metadata and technical details'
+                    ],
+                    high: [
+                        `High risk of ${mediaType === 'image' ? 'image manipulation' : 'deepfake/manipulation'}`,
+                        'Do not share without verification',
+                        'Consult professional fact-checkers',
+                        'Use specialized detection tools',
+                        'Report if used maliciously'
+                    ]
+                };
+
+                if (riskScore < 35) return baseRecommendations.low;
+                if (riskScore < 65) return baseRecommendations.medium;
+                return baseRecommendations.high;
+            }
+
+            displayAnalysisResults(analysis, resultsDiv, resultsContent) {
+                const riskColor = analysis.riskScore < 30 ? 'text-green-400' : 
+                                 analysis.riskScore < 60 ? 'text-yellow-400' : 'text-red-400';
+                
+                const riskBg = analysis.riskScore < 30 ? 'bg-green-500' : 
+                              analysis.riskScore < 60 ? 'bg-yellow-500' : 'bg-red-500';
+
+                let contentSpecificSection = '';
+
+                if (analysis.type === 'text') {
+                    contentSpecificSection = `
+                        <div class="space-y-2">
+                            <div class="flex justify-between">
+                                <span class="text-gray-300">Word Count</span>
+                                <span class="text-white">${analysis.wordCount}</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-300">Suspicious Words</span>
+                                <span class="text-yellow-400">${analysis.suspiciousWords}</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-300">Bias Indicators</span>
+                                <span class="text-orange-400">${analysis.biasIndicators}</span>
+                            </div>
+                        </div>
+                    `;
+                } else if (analysis.type === 'url') {
+                    contentSpecificSection = `
+                        <div class="space-y-2">
+                            <div class="flex justify-between">
+                                <span class="text-gray-300">Domain</span>
+                                <span class="text-white">${analysis.domain}</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-300">SSL Secure</span>
+                                <span class="${analysis.ssl ? 'text-green-400' : 'text-red-400'}">${analysis.ssl ? 'Yes' : 'No'}</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-300">Reputation</span>
+                                <span class="text-cyan-400">${analysis.reputation}</span>
+                            </div>
+                        </div>
+                    `;
+                } else if (analysis.type === 'image') {
+                    contentSpecificSection = `
+                        <div class="space-y-2">
+                            <div class="flex justify-between">
+                                <span class="text-gray-300">File Name</span>
+                                <span class="text-white text-sm">${analysis.fileName}</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-300">File Size</span>
+                                <span class="text-cyan-400">${analysis.fileSize}</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-300">Authenticity</span>
+                                <span class="${analysis.isAuthentic ? 'text-green-400' : 'text-red-400'}">${analysis.isAuthentic ? 'Likely Authentic' : 'Likely Manipulated'}</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-300">Confidence</span>
+                                <span class="text-purple-400">${analysis.confidence}%</span>
+                            </div>
+                        </div>
+                        <div class="mt-4 p-3 bg-gray-800 bg-opacity-50 rounded-lg">
+                            <h5 class="text-white font-medium mb-2">Technical Analysis</h5>
+                            <div class="space-y-1 text-sm">
+                                <div class="flex justify-between">
+                                    <span class="text-gray-400">Compression Level</span>
+                                    <span class="text-gray-300">${analysis.analysis.compression}%</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-gray-400">Metadata</span>
+                                    <span class="text-gray-300">${analysis.analysis.metadata}</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-gray-400">Pixel Analysis</span>
+                                    <span class="text-gray-300">${analysis.analysis.pixelAnalysis}</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-gray-400">Face Consistency</span>
+                                    <span class="text-gray-300">${analysis.analysis.faceConsistency}</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-gray-400">Lighting Analysis</span>
+                                    <span class="text-gray-300">${analysis.analysis.lightingAnalysis}</span>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                } else if (analysis.type === 'video') {
+                    contentSpecificSection = `
+                        <div class="space-y-2">
+                            <div class="flex justify-between">
+                                <span class="text-gray-300">File Name</span>
+                                <span class="text-white text-sm">${analysis.fileName}</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-300">File Size</span>
+                                <span class="text-cyan-400">${analysis.fileSize}</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-300">Authenticity</span>
+                                <span class="${analysis.isAuthentic ? 'text-green-400' : 'text-red-400'}">${analysis.isAuthentic ? 'Likely Authentic' : 'Likely Deepfake'}</span>
+                            </div>
+                            <div class="flex justify-between">
+                                <span class="text-gray-300">Confidence</span>
+                                <span class="text-purple-400">${analysis.confidence}%</span>
+                            </div>
+                        </div>
+                        <div class="mt-4 p-3 bg-gray-800 bg-opacity-50 rounded-lg">
+                            <h5 class="text-white font-medium mb-2">Technical Analysis</h5>
+                            <div class="space-y-1 text-sm">
+                                <div class="flex justify-between">
+                                    <span class="text-gray-400">Frame Consistency</span>
+                                    <span class="text-gray-300">${analysis.analysis.frameConsistency}</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-gray-400">Audio Sync</span>
+                                    <span class="text-gray-300">${analysis.analysis.audioSync}</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-gray-400">Face Tracking</span>
+                                    <span class="text-gray-300">${analysis.analysis.faceTracking}</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-gray-400">Temporal Anomalies</span>
+                                    <span class="text-gray-300">${analysis.analysis.temporalAnomalies}</span>
+                                </div>
+                                <div class="flex justify-between">
+                                    <span class="text-gray-400">Compression Artifacts</span>
+                                    <span class="text-gray-300">${analysis.analysis.compressionArtifacts}</span>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                }
+
+                resultsContent.innerHTML = `
+                    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                        <div class="space-y-4">
+                            <div class="flex items-center justify-between">
+                                <span class="text-gray-300">Risk Score</span>
+                                <span class="${riskColor} font-bold text-xl">${analysis.riskScore}%</span>
+                            </div>
+                            <div class="w-full bg-gray-700 rounded-full h-3">
+                                <div class="${riskBg} h-3 rounded-full transition-all duration-1000" style="width: ${analysis.riskScore}%"></div>
+                            </div>
+                            
+                            ${contentSpecificSection}
+                        </div>
+                        
+                        <div>
+                            <h4 class="text-white font-semibold mb-3">
+                                <i class="fas fa-lightbulb text-yellow-400 mr-2"></i>Recommendations
+                            </h4>
+                            <ul class="space-y-2">
+                                ${analysis.recommendations.map(rec => `
+                                    <li class="flex items-start">
+                                        <i class="fas fa-check-circle text-cyan-400 mr-2 mt-1 text-sm"></i>
+                                        <span class="text-gray-300 text-sm">${rec}</span>
+                                    </li>
+                                `).join('')}
+                            </ul>
+                            
+                            ${(analysis.type === 'image' || analysis.type === 'video') ? `
+                                <div class="mt-4 p-3 bg-gradient-to-r from-blue-900 to-purple-900 bg-opacity-50 rounded-lg border border-blue-500 border-opacity-30">
+                                    <div class="flex items-center mb-2">
+                                        <i class="fas fa-info-circle text-blue-400 mr-2"></i>
+                                        <span class="text-blue-300 font-medium">Analysis Summary</span>
+                                    </div>
+                                    <p class="text-blue-100 text-sm">
+                                        ${analysis.isAuthentic ? 
+                                            `This ${analysis.type} shows characteristics of authentic media with ${analysis.confidence}% confidence. However, always verify the source and context.` :
+                                            `This ${analysis.type} shows signs of manipulation or AI generation with ${analysis.confidence}% confidence. Exercise extreme caution before sharing.`
+                                        }
+                                    </p>
+                                </div>
+                            ` : ''}
+                        </div>
+                    </div>
+                `;
+                
+                resultsDiv.classList.remove('hidden');
+                resultsDiv.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }
+
+            setupTraining() {
+                document.querySelectorAll('.training-module').forEach(module => {
+                    module.addEventListener('click', (e) => {
+                        const moduleType = e.currentTarget.getAttribute('data-module');
+                        this.startTrainingModule(moduleType);
+                    });
+                });
+            }
+
+            startTrainingModule(moduleType) {
+                const modules = {
+                    bias: 'Bias Detection Training',
+                    sources: 'Source Verification Training',
+                    manipulation: 'Media Manipulation Training'
+                };
+                
+                this.showNotification(`Starting ${modules[moduleType]}...`, 'info');
+                
+                // Simulate training progress
+                setTimeout(() => {
+                    this.showNotification('Training module completed! +50 XP earned', 'success');
+                }, 3000);
+            }
+
+            setupDeepfakeDetection() {
+                const mediaUpload = document.getElementById('media-upload');
+                const deepfakeResults = document.getElementById('deepfake-results');
+
+                if (mediaUpload) {
+                    mediaUpload.addEventListener('change', async (e) => {
+                        const file = e.target.files[0];
+                        if (!file) return;
+
+                        deepfakeResults.innerHTML = `
+                            <div class="text-center">
+                                <i class="fas fa-spinner fa-spin text-4xl text-cyan-400 mb-4"></i>
+                                <p class="text-white">Analyzing ${file.name}...</p>
+                                <p class="text-gray-400 text-sm mt-2">This may take a few moments</p>
+                            </div>
+                        `;
+
+                        await this.delay(3000);
+
+                        const isDeepfake = Math.random() > 0.6;
+                        const confidence = Math.floor(Math.random() * 30) + (isDeepfake ? 70 : 20);
+
+                        deepfakeResults.innerHTML = `
+                            <div class="text-center">
+                                <div class="w-20 h-20 mx-auto mb-4 ${isDeepfake ? 'bg-red-500' : 'bg-green-500'} rounded-full flex items-center justify-center">
+                                    <i class="fas ${isDeepfake ? 'fa-exclamation-triangle' : 'fa-check'} text-white text-2xl"></i>
+                                </div>
+                                <h4 class="text-xl font-bold ${isDeepfake ? 'text-red-400' : 'text-green-400'} mb-2">
+                                    ${isDeepfake ? 'Deepfake Detected' : 'Likely Authentic'}
+                                </h4>
+                                <p class="text-white text-lg mb-2">${confidence}% Confidence</p>
+                                <p class="text-gray-400 text-sm">
+                                    ${isDeepfake ? 'This media shows signs of AI manipulation' : 'No significant manipulation detected'}
+                                </p>
+                            </div>
+                        `;
+                    });
+                }
+            }
+
+            setupChatbot() {
+                const chatInput = document.getElementById('chat-input');
+                const sendButton = document.getElementById('send-message');
+                const chatMessages = document.getElementById('chat-messages');
+                const quickQuestions = document.querySelectorAll('.quick-question');
+
+                // Knowledge base for AI responses
+                this.knowledgeBase = {
+                    'fake news': 'Fake news refers to false or misleading information presented as legitimate news. To spot fake news: 1) Check the source credibility, 2) Look for author information, 3) Verify with multiple sources, 4) Check the date, 5) Examine the URL, 6) Be skeptical of sensational headlines.',
+                    
+                    'deepfakes': 'Deepfakes are AI-generated videos or images that replace a person\'s likeness with someone else\'s. Signs of deepfakes include: 1) Unnatural eye movements, 2) Inconsistent lighting, 3) Blurry or mismatched facial features, 4) Audio-visual sync issues, 5) Unusual skin texture.',
+                    
+                    'fact-checking': 'Effective fact-checking involves: 1) Using reputable fact-checking sites (Snopes, FactCheck.org, PolitiFact), 2) Checking primary sources, 3) Looking for corroborating evidence, 4) Verifying images with reverse search, 5) Checking publication dates and context.',
+                    
+                    'bias detection': 'To detect bias in content: 1) Look for loaded language, 2) Check if multiple perspectives are presented, 3) Identify emotional appeals, 4) Examine source selection, 5) Consider what information might be omitted, 6) Check for logical fallacies.',
+                    
+                    'misinformation': 'Misinformation is false or inaccurate information, regardless of intent. Combat it by: 1) Verifying before sharing, 2) Checking multiple sources, 3) Being aware of confirmation bias, 4) Learning to recognize manipulation techniques, 5) Promoting media literacy.',
+                    
+                    'source verification': 'To verify sources: 1) Check the publication\'s reputation and history, 2) Look for author credentials, 3) Examine the publication date, 4) Check if other reputable sources report the same information, 5) Look for primary sources and citations.',
+                    
+                    'social media': 'Social media misinformation spreads rapidly. Stay safe by: 1) Checking before sharing, 2) Being skeptical of viral content, 3) Verifying shocking claims, 4) Checking user profiles for authenticity, 5) Using platform fact-checking features.',
+                    
+                    'propaganda': 'Propaganda uses biased information to promote a particular viewpoint. Identify it by: 1) Recognizing emotional manipulation, 2) Looking for one-sided arguments, 3) Checking for logical fallacies, 4) Examining the source\'s agenda, 5) Seeking balanced perspectives.'
+                };
+
+                const sendMessage = () => {
+                    const message = chatInput.value.trim();
+                    if (!message) return;
+
+                    this.addChatMessage(message, 'user');
+                    chatInput.value = '';
+
+                    // Show typing indicator
+                    this.showTypingIndicator();
+
+                    // Generate AI response
+                    setTimeout(() => {
+                        this.hideTypingIndicator();
+                        const response = this.generateAIResponse(message);
+                        this.addChatMessage(response, 'ai');
+                    }, 1500);
+                };
+
+                if (sendButton) {
+                    sendButton.addEventListener('click', sendMessage);
+                }
+
+                if (chatInput) {
+                    chatInput.addEventListener('keypress', (e) => {
+                        if (e.key === 'Enter') {
+                            sendMessage();
+                        }
+                    });
+                }
+
+                // Quick questions
+                quickQuestions.forEach(btn => {
+                    btn.addEventListener('click', (e) => {
+                        const question = e.target.textContent;
+                        chatInput.value = question;
+                        sendMessage();
+                    });
+                });
+            }
+
+            addChatMessage(message, sender) {
+                const chatMessages = document.getElementById('chat-messages');
+                const messageDiv = document.createElement('div');
+                
+                if (sender === 'user') {
+                    messageDiv.className = 'flex items-start justify-end';
+                    messageDiv.innerHTML = `
+                        <div class="bg-gradient-to-r from-cyan-500 to-blue-500 rounded-lg p-3 max-w-xs">
+                            <p class="text-white text-sm">${message}</p>
+                        </div>
+                        <div class="w-8 h-8 bg-gray-600 rounded-full flex items-center justify-center ml-3 flex-shrink-0">
+                            <i class="fas fa-user text-white text-sm"></i>
+                        </div>
+                    `;
+                } else {
+                    messageDiv.className = 'flex items-start';
+                    messageDiv.innerHTML = `
+                        <div class="w-8 h-8 bg-gradient-to-br from-cyan-400 to-blue-500 rounded-full flex items-center justify-center mr-3 flex-shrink-0">
+                            <i class="fas fa-robot text-white text-sm"></i>
+                        </div>
+                        <div class="bg-gray-800 bg-opacity-50 rounded-lg p-3 max-w-xs">
+                            <p class="text-white text-sm">${message}</p>
+                        </div>
+                    `;
+                }
+                
+                chatMessages.appendChild(messageDiv);
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+            }
+
+            showTypingIndicator() {
+                const chatMessages = document.getElementById('chat-messages');
+                const typingDiv = document.createElement('div');
+                typingDiv.id = 'typing-indicator';
+                typingDiv.className = 'flex items-start';
+                typingDiv.innerHTML = `
+                    <div class="w-8 h-8 bg-gradient-to-br from-cyan-400 to-blue-500 rounded-full flex items-center justify-center mr-3 flex-shrink-0">
+                        <i class="fas fa-robot text-white text-sm"></i>
+                    </div>
+                    <div class="bg-gray-800 bg-opacity-50 rounded-lg p-3">
+                        <div class="flex space-x-1">
+                            <div class="w-2 h-2 bg-gray-400 rounded-full animate-bounce"></div>
+                            <div class="w-2 h-2 bg-gray-400 rounded-full animate-bounce" style="animation-delay: 0.1s"></div>
+                            <div class="w-2 h-2 bg-gray-400 rounded-full animate-bounce" style="animation-delay: 0.2s"></div>
+                        </div>
+                    </div>
+                `;
+                chatMessages.appendChild(typingDiv);
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+            }
+
+            hideTypingIndicator() {
+                const typingIndicator = document.getElementById('typing-indicator');
+                if (typingIndicator) {
+                    typingIndicator.remove();
+                }
+            }
+
+            generateAIResponse(message) {
+                const lowerMessage = message.toLowerCase();
+                
+                // Find matching knowledge base entry
+                for (const [key, value] of Object.entries(this.knowledgeBase)) {
+                    if (lowerMessage.includes(key)) {
+                        return value;
+                    }
+                }
+
+                // Default responses for common patterns
+                if (lowerMessage.includes('how') || lowerMessage.includes('what') || lowerMessage.includes('why')) {
+                    return "That's a great question! For comprehensive information about misinformation detection, I recommend checking multiple reliable sources and using fact-checking websites. Would you like me to explain any specific aspect of misinformation detection?";
+                }
+
+                if (lowerMessage.includes('help') || lowerMessage.includes('assist')) {
+                    return "I'm here to help you understand misinformation detection! I can explain topics like fake news identification, deepfake detection, bias recognition, fact-checking techniques, and source verification. What would you like to learn about?";
+                }
+
+                // Generic helpful response
+                return "I understand you're asking about misinformation detection. While I may not have specific information about that exact topic, I can help you with fake news identification, deepfake detection, bias recognition, and fact-checking techniques. Could you rephrase your question or ask about one of these specific areas?";
+            }
+
+            animateCounters() {
+                const counters = [
+                    { id: 'threats-count', target: 1247, suffix: '' },
+                    { id: 'accuracy', target: 96.8, suffix: '%' },
+                    { id: 'neural-score', target: 8.9, suffix: '' },
+                    { id: 'sessions', target: 42, suffix: '' }
+                ];
+
+                counters.forEach(counter => {
+                    const element = document.getElementById(counter.id);
+                    if (element) {
+                        let current = 0;
+                        const increment = counter.target / 50;
+                        const timer = setInterval(() => {
+                            current += increment;
+                            if (current >= counter.target) {
+                                current = counter.target;
+                                clearInterval(timer);
+                            }
+                            element.textContent = current.toFixed(counter.id === 'accuracy' || counter.id === 'neural-score' ? 1 : 0) + counter.suffix;
+                        }, 50);
+                    }
+                });
+            }
+
+            showNotification(message, type = 'info') {
+                const notification = document.createElement('div');
+                notification.className = `fixed top-4 right-4 p-4 rounded-lg shadow-lg z-50 transform translate-x-full transition-transform duration-300 ${
+                    type === 'error' ? 'bg-red-600' : 'bg-cyan-600'
+                } text-white`;
+                
+                notification.innerHTML = `
+                    <div class="flex items-center">
+                        <i class="fas ${type === 'error' ? 'fa-exclamation-triangle' : 'fa-info-circle'} mr-2"></i>
+                        <span>${message}</span>
+                    </div>
+                `;
+                
+                document.body.appendChild(notification);
+                
+                setTimeout(() => notification.classList.remove('translate-x-full'), 100);
+                setTimeout(() => {
+                    notification.classList.add('translate-x-full');
+                    setTimeout(() => notification.remove(), 300);
+                }, 4000);
+            }
+
+            delay(ms) {
+                return new Promise(resolve => setTimeout(resolve, ms));
+            }
+
+            startLiveClock() {
+                const updateClock = () => {
+                    const now = new Date();
+                    const options = {
+                        weekday: 'short',
+                        year: 'numeric',
+                        month: 'short',
+                        day: 'numeric',
+                        hour: '2-digit',
+                        minute: '2-digit',
+                        second: '2-digit',
+                        hour12: false
+                    };
+                    
+                    const dateTimeString = now.toLocaleDateString('en-US', options);
+                    const clockElement = document.getElementById('live-datetime');
+                    if (clockElement) {
+                        clockElement.textContent = dateTimeString;
+                    }
+                };
+
+                // Update immediately and then every second
+                updateClock();
+                setInterval(updateClock, 1000);
+            }
+
+            initializeLiveUpdates() {
+                // Start live data updates
+                this.startLiveDataUpdates();
+                
+                // Start activity feed updates
+                this.startActivityFeedUpdates();
+                
+                // Start real-time notifications
+                this.startRealTimeNotifications();
+                
+                // Initialize WebSocket simulation
+                this.initializeWebSocketSimulation();
+            }
+
+            startLiveDataUpdates() {
+                // Update dashboard stats every 5 seconds
+                setInterval(() => {
+                    this.updateDashboardStats();
+                }, 5000);
+
+                // Update system status every 10 seconds
+                setInterval(() => {
+                    this.updateSystemStatus();
+                }, 10000);
+            }
+
+            updateDashboardStats() {
+                const stats = [
+                    { id: 'threats-count', current: parseInt(document.getElementById('threats-count')?.textContent) || 1247 },
+                    { id: 'accuracy', current: parseFloat(document.getElementById('accuracy')?.textContent) || 96.8 },
+                    { id: 'neural-score', current: parseFloat(document.getElementById('neural-score')?.textContent) || 8.9 },
+                    { id: 'sessions', current: parseInt(document.getElementById('sessions')?.textContent) || 42 }
+                ];
+
+                stats.forEach(stat => {
+                    const element = document.getElementById(stat.id);
+                    if (element) {
+                        let newValue;
+                        switch(stat.id) {
+                            case 'threats-count':
+                                newValue = stat.current + Math.floor(Math.random() * 5) + 1;
+                                element.textContent = newValue.toLocaleString();
+                                break;
+                            case 'accuracy':
+                                newValue = Math.max(95.0, Math.min(99.9, stat.current + (Math.random() - 0.5) * 0.5));
+                                element.textContent = newValue.toFixed(1) + '%';
+                                break;
+                            case 'neural-score':
+                                newValue = Math.max(8.0, Math.min(10.0, stat.current + (Math.random() - 0.5) * 0.2));
+                                element.textContent = newValue.toFixed(1);
+                                break;
+                            case 'sessions':
+                                newValue = Math.max(30, stat.current + Math.floor(Math.random() * 6) - 2);
+                                element.textContent = newValue;
+                                break;
+                        }
+                        
+                        // Add flash effect for updates
+                        element.classList.add('text-cyan-400');
+                        setTimeout(() => element.classList.remove('text-cyan-400'), 1000);
+                    }
+                });
+            }
+
+            updateSystemStatus() {
+                const statusElement = document.querySelector('.text-green-400');
+                if (statusElement && statusElement.textContent === 'System Online') {
+                    // Simulate occasional status changes
+                    const statuses = [
+                        { text: 'System Online', color: 'text-green-400' },
+                        { text: 'High Activity', color: 'text-yellow-400' },
+                        { text: 'Scanning Active', color: 'text-blue-400' },
+                        { text: 'Neural Processing', color: 'text-purple-400' }
+                    ];
+                    
+                    const randomStatus = statuses[Math.floor(Math.random() * statuses.length)];
+                    statusElement.textContent = randomStatus.text;
+                    statusElement.className = `${randomStatus.color}`;
+                }
+            }
+
+            startActivityFeedUpdates() {
+                // Add new activity every 15-30 seconds
+                setInterval(() => {
+                    this.addNewActivity();
+                }, Math.random() * 15000 + 15000);
+            }
+
+            addNewActivity() {
+                const activities = [
+                    {
+                        icon: 'fa-search',
+                        color: 'bg-blue-600',
+                        title: 'Content Analysis Completed',
+                        description: 'Analyzed suspicious social media content',
+                        type: 'analysis'
+                    },
+                    {
+                        icon: 'fa-shield',
+                        color: 'bg-green-600',
+                        title: 'Threat Neutralized',
+                        description: 'Blocked misinformation campaign attempt',
+                        type: 'security'
+                    },
+                    {
+                        icon: 'fa-brain',
+                        color: 'bg-purple-600',
+                        title: 'Neural Network Updated',
+                        description: 'Enhanced detection algorithms with new patterns',
+                        type: 'system'
+                    },
+                    {
+                        icon: 'fa-exclamation-triangle',
+                        color: 'bg-red-600',
+                        title: 'High-Risk Content Detected',
+                        description: 'Deepfake video identified and flagged',
+                        type: 'alert'
+                    },
+                    {
+                        icon: 'fa-users',
+                        color: 'bg-teal-600',
+                        title: 'User Training Completed',
+                        description: 'New analyst completed bias detection module',
+                        type: 'training'
+                    },
+                    {
+                        icon: 'fa-globe',
+                        color: 'bg-orange-600',
+                        title: 'Global Threat Update',
+                        description: 'New misinformation patterns detected worldwide',
+                        type: 'intelligence'
+                    }
+                ];
+
+                const activity = activities[Math.floor(Math.random() * activities.length)];
+                const activityFeed = document.getElementById('activity-feed');
+                
+                if (activityFeed) {
+                    const newActivity = document.createElement('div');
+                    newActivity.className = 'flex items-center p-4 bg-gray-800 bg-opacity-50 rounded-lg transform translate-x-full opacity-0 transition-all duration-500';
+                    newActivity.innerHTML = `
+                        <div class="w-10 h-10 ${activity.color} rounded-full flex items-center justify-center mr-4">
+                            <i class="fas ${activity.icon} text-white"></i>
+                        </div>
+                        <div class="flex-1">
+                            <p class="text-white font-medium">${activity.title}</p>
+                            <p class="text-gray-400 text-sm">${activity.description}</p>
+                        </div>
+                        <span class="text-cyan-400 text-sm">Just now</span>
+                    `;
+
+                    // Insert at the beginning
+                    activityFeed.insertBefore(newActivity, activityFeed.firstChild);
+                    
+                    // Animate in
+                    setTimeout(() => {
+                        newActivity.classList.remove('translate-x-full', 'opacity-0');
+                    }, 100);
+
+                    // Remove old activities (keep only 5)
+                    const activities = activityFeed.children;
+                    if (activities.length > 5) {
+                        const oldActivity = activities[activities.length - 1];
+                        oldActivity.classList.add('opacity-0', 'transform', 'scale-95');
+                        setTimeout(() => oldActivity.remove(), 300);
+                    }
+
+                    // Update timestamps
+                    this.updateActivityTimestamps();
+                }
+            }
+
+            updateActivityTimestamps() {
+                const activityFeed = document.getElementById('activity-feed');
+                if (activityFeed) {
+                    const activities = activityFeed.children;
+                    const timestamps = ['Just now', '3 min ago', '8 min ago', '15 min ago', '22 min ago'];
+                    
+                    Array.from(activities).forEach((activity, index) => {
+                        const timeElement = activity.querySelector('.text-cyan-400');
+                        if (timeElement && timestamps[index]) {
+                            timeElement.textContent = timestamps[index];
+                        }
+                    });
+                }
+            }
+
+            startRealTimeNotifications() {
+                // Show random notifications every 30-60 seconds
+                setInterval(() => {
+                    this.showRandomNotification();
+                }, Math.random() * 30000 + 30000);
+            }
+
+            showRandomNotification() {
+                const notifications = [
+                    { message: 'New threat pattern detected and added to database', type: 'info' },
+                    { message: 'System performance optimized - 15% faster analysis', type: 'success' },
+                    { message: 'High-priority alert: Coordinated misinformation campaign detected', type: 'warning' },
+                    { message: 'Neural network training completed successfully', type: 'success' },
+                    { message: 'New user joined the defense network', type: 'info' },
+                    { message: 'Weekly security report generated', type: 'info' }
+                ];
+
+                const notification = notifications[Math.floor(Math.random() * notifications.length)];
+                this.showLiveNotification(notification.message, notification.type);
+            }
+
+            showLiveNotification(message, type = 'info') {
+                const notification = document.createElement('div');
+                const colors = {
+                    info: 'bg-blue-600 border-blue-500',
+                    success: 'bg-green-600 border-green-500',
+                    warning: 'bg-yellow-600 border-yellow-500',
+                    error: 'bg-red-600 border-red-500'
+                };
+
+                notification.className = `fixed top-4 right-4 p-4 rounded-lg shadow-lg z-50 transform translate-x-full transition-all duration-300 ${colors[type]} text-white border-l-4 max-w-sm`;
+                
+                notification.innerHTML = `
+                    <div class="flex items-start">
+                        <div class="flex-shrink-0">
+                            <i class="fas ${type === 'success' ? 'fa-check-circle' : type === 'warning' ? 'fa-exclamation-triangle' : type === 'error' ? 'fa-times-circle' : 'fa-info-circle'} text-xl"></i>
+                        </div>
+                        <div class="ml-3 flex-1">
+                            <p class="text-sm font-medium">Live Update</p>
+                            <p class="text-sm opacity-90 mt-1">${message}</p>
+                        </div>
+                        <button class="ml-4 text-white hover:text-gray-200" onclick="this.parentElement.parentElement.remove()">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                `;
+                
+                document.body.appendChild(notification);
+                
+                // Slide in
+                setTimeout(() => notification.classList.remove('translate-x-full'), 100);
+                
+                // Auto remove after 5 seconds
+                setTimeout(() => {
+                    notification.classList.add('translate-x-full');
+                    setTimeout(() => notification.remove(), 300);
+                }, 5000);
+            }
+
+            initializeWebSocketSimulation() {
+                // Simulate WebSocket connection for real-time updates
+                console.log('🔗 Simulating WebSocket connection to NeuroShield servers...');
+                
+                // Simulate connection status updates
+                setTimeout(() => {
+                    console.log('✅ Connected to NeuroShield Neural Network');
+                    this.showLiveNotification('Connected to NeuroShield Neural Network', 'success');
+                }, 2000);
+
+                // Simulate periodic data sync
+                setInterval(() => {
+                    console.log('🔄 Syncing with global threat intelligence...');
+                    this.simulateDataSync();
+                }, 60000); // Every minute
+            }
+
+            simulateDataSync() {
+                // Simulate data synchronization with visual feedback
+                const syncIndicator = document.createElement('div');
+                syncIndicator.className = 'fixed bottom-4 right-4 bg-cyan-600 text-white px-4 py-2 rounded-lg shadow-lg z-50 flex items-center';
+                syncIndicator.innerHTML = `
+                    <i class="fas fa-sync fa-spin mr-2"></i>
+                    <span>Syncing data...</span>
+                `;
+                
+                document.body.appendChild(syncIndicator);
+                
+                setTimeout(() => {
+                    syncIndicator.innerHTML = `
+                        <i class="fas fa-check mr-2"></i>
+                        <span>Data synchronized</span>
+                    `;
+                    syncIndicator.classList.replace('bg-cyan-600', 'bg-green-600');
+                    
+                    setTimeout(() => {
+                        syncIndicator.classList.add('opacity-0');
+                        setTimeout(() => syncIndicator.remove(), 300);
+                    }, 2000);
+                }, 3000);
+            }
+        }
+
+        // Initialize the system
+        document.addEventListener('DOMContentLoaded', () => {
+            new CyberAuthSystem();
+        });
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9817d142d09d7ff8',t:'MTc1ODI3MTYzNy4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
